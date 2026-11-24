@@ -202,6 +202,20 @@
   .grp .br { position: relative; height: 16px; background: var(--bg3); border-radius: 4px; }
   .grp .br i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; transition: width .3s; }
   .grp .br span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 11.5px; white-space: nowrap; color: var(--muted); }
+  .grp .br i.gap { background: repeating-linear-gradient(135deg, var(--c) 0 4px, color-mix(in srgb, var(--c) 35%, #fff) 4px 8px); border-radius: 0 4px 4px 0; transition: left .3s, width .3s; }
+  .grp.ax { border-bottom: 0; padding: 0; }
+  .grp .axis { position: relative; height: 16px; font-size: 11px; color: var(--muted); }
+  .grp .axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .grp .axis span:first-child { transform: none; }
+  .div .pre-h { font-size: 13.5px; font-weight: 700; margin: 14px 0 6px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { font: inherit; font-size: 12.5px; line-height: 1.35; text-align: left; background: var(--bg); color: var(--ink); border: 1px solid var(--faint); border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+  .presets button b { display: block; font-size: 14px; }
+  .presets button:hover { border-color: var(--teal); }
+  .presets button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .div .ctl { margin-top: 12px; }
+  .pnote { font-size: 13px; color: var(--muted); margin: -6px 0 10px; min-height: 1.6em; }
+  .pmsg { font-size: 13.5px; margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--teal); background: var(--bg); border-radius: 0 8px 8px 0; line-height: 1.7; }
   .grp .net { text-align: right; font-weight: 900; font-size: 18px; line-height: 1.2; }
   .grp .net small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
   .grp .net.p { color: var(--green); } .grp .net.m { color: var(--red); } .grp .net.z { color: var(--amber); }
@@ -506,8 +520,12 @@
       <h3><span class="ja">なぜ、多くの人が得をするのか</span><span class="en">Why most people come out ahead</span><span class="est"><span class="ja">私たちの概算・図解</span><span class="en">our illustration</span></span></h3>
       <p style="font-size:14.5px;margin:0 0 8px"><span class="ja">化石燃料の消費は、所得とともに急に増えます。だから、炭素の値段を払う額は人によって大きく違うのに、還元はほぼ同じ額。<b>平均より使う量が少ない人は、払う額より受け取る額のほうが多く</b>なります。世界の3つのグループの1人あたり排出で、ざっくり見てみます。</span><span class="en">Fossil consumption rises steeply with income. What people pay through higher prices varies hugely, while the dividend is roughly the same for everyone. So <b>anyone who uses less than average receives more than they pay</b>. Here is a rough picture using per-person emissions for three groups of the world.</span></p>
       <div class="guide"><span class="gchar" data-mood="happy"></span><p class="bubble"><span class="ja">値段を払う額は人によってちがうけど、返ってくる額は<b>ほぼ同じ</b>。だから、使う量が少ない人ほど得をするんだ。下の値段を動かしてみてね。</span><span class="en">People pay different amounts but get back <b>about the same</b>, so those who use less come out ahead. Try moving the price below.</span></p></div>
-      <div class="ctl"><label for="cp"><span class="ja">炭素の値段（CO₂ 1トンあたり）</span><span class="en">Carbon price (per tonne CO₂)</span></label><span class="o num" id="cpO">$100</span><input type="range" id="cp" min="25" max="200" step="25" value="100"></div>
+      <p class="pre-h"><span class="ja">炭素の値段を、実際の例から選べます（CO₂ 1トンあたり、米ドル）</span><span class="en">Pick a carbon price from real-world examples (per tonne CO₂, US$)</span></p>
+      <div class="presets" id="presets"></div>
+      <div class="ctl"><label for="cp"><span class="ja">自分で動かす</span><span class="en">Or set it yourself</span></label><span class="o num" id="cpO">$84</span><input type="range" id="cp" min="2" max="200" step="1" value="84"></div>
+      <p class="pnote" id="pnote"></p>
       <div id="grps"></div>
+      <p class="pmsg"><span class="ja">値段を上げると、払う額も受け取る額も<b>同じ割合で大きく</b>なります（バーがいっしょに伸びます）。だから、<b>得をする人と損をする人の顔ぶれは変わらず、差の大きさだけが変わります</b>。しま模様の部分が、その差です。</span><span class="en">Raise the price and what people pay and what they get back <b>grow in step</b> (the bars stretch together). So <b>who comes out ahead stays the same — only the size of the gap changes</b>. The striped part is that gap.</span></p>
       <div class="legend"><span><i style="background:var(--red)"></i><span class="ja">値上がりで払う額</span><span class="en">Paid through higher prices</span></span><span><i style="background:var(--green)"></i><span class="ja">受け取る還元</span><span class="en">Dividend received</span></span></div>
       <details class="more"><summary><span class="ja">この図の前提</span><span class="en">How this is worked out</span></summary>
         <p class="ja" style="margin:0">1人あたりの年間排出（消費ベース、2019年）：下位50% 1.4 t、中間40% 6.1 t、上位10% 約29 t（Chancel 2022）。世界平均は約6.0 t。払う額＝排出×炭素の値段。還元は、収入の90%を<b>全員に同額</b>で返すと単純化しました（実際の設計では40%を使用量の少ない人に多めに配るので、少ない人にはさらに有利です）。賃金や物価を通じた間接の影響、国ごとの違いは入れていません。国の中で見ると差はこれより小さく、提案自身の見込みは「標準的な前提で約7割がプラス（前提により6割前後〜7割台前半）」です。損益の境目にいる世帯に PTE から上乗せして、少なくとも7割をプラスにするのが「多数派保証ルール」です。</p>
@@ -755,6 +773,7 @@
       <li><span class="ja">EU 排出量取引制度（2005年〜）の排出枠の余剰と、市場安定化リザーブ（2019年〜）</span><span class="en">The EU Emissions Trading System (from 2005): allowance surplus and the Market Stability Reserve (from 2019)</span></li>
       <li><a href="https://doi.org/10.1257/aer.15000001">Nordhaus, W. (2015) Climate Clubs: Overcoming Free-riding in International Climate Policy. <i>American Economic Review</i> 105(4)</a> <span class="use"><span class="ja">気候クラブの考え方</span><span class="en">The climate club idea</span></span></li>
       <li><span class="ja">アイルランド市民議会（2016〜2018年）、フランス気候市民会議（2019〜2020年、くじ引きで選ばれた150人）</span><span class="en">Ireland’s Citizens’ Assembly (2016–2018); France’s Citizens’ Convention for Climate (2019–2020, 150 citizens chosen by lot)</span></li>
+      <li><span class="ja">炭素の値段の例：</span><span class="en">Carbon price examples: </span><a href="https://www.env.go.jp/content/900453362.pdf"><span class="ja">環境省「地球温暖化対策のための税」</span><span class="en">Japan Ministry of the Environment, Tax for Climate Change Mitigation</span></a>; <a href="https://icapcarbonaction.com/en/ets_system/55">ICAP: China National ETS</a>; <a href="https://icapcarbonaction.com/en/ets_system/43">ICAP: EU ETS</a>; <a href="https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing">World Bank, State and Trends of Carbon Pricing 2025</a>; <a href="https://www.epa.gov/system/files/documents/2023-12/epa_scghg_2023_report_final.pdf">US EPA (2023) Report on the Social Cost of Greenhouse Gases</a> <span class="use"><span class="ja">日本 1トン289円（1ドル150円で約2ドル）、中国 2025年平均 約71元（約10ドル）、世界の平均 約19ドル（2025年）、EU 2025年平均 約74ユーロ（約84ドル）、スウェーデン 約145ドル（2025年4月）、炭素の社会的費用 190ドル（2020年の排出、割引率2%、2020年のドル）</span><span class="en">Japan ¥289/t (≈$2 at ¥150/$), China 2025 average ≈CNY 71 (≈$10), world average ≈$19 (2025), EU 2025 average ≈€74 (≈$84), Sweden ≈$145 (April 2025), social cost of carbon $190 (2020 emissions, 2% discount rate, 2020 dollars)</span></span></li>
       <li><a href="https://decidim.org/">Decidim</a> <span class="use"><span class="ja">オープンソースの市民参加プラットフォーム</span><span class="en">Open-source platform for citizen participation</span></span></li>
     </ol>
   </div>
@@ -869,19 +888,39 @@ const GRPS = [
 ];
 const SHARES = [0.5, 0.4, 0.1], RETURN = 0.9;
 const MEAN = GRPS.reduce((s, g, i) => s + g.t * SHARES[i], 0);   // ≈ 6.04 t
+// 炭素の値段の目安（CO₂ 1トンあたり・米ドル）。出典は「出典」欄に。日本の税は1ドル150円で換算
+const PRICES = [
+  { v: 2, ja: ['日本の温暖化対策税', '約$2', '1トン289円（2012年から段階的に導入）。1ドル150円で約2ドル。'], en: ['Japan’s carbon tax', '≈$2', '¥289 per tonne (phased in from 2012); about $2 at ¥150 to the dollar.'] },
+  { v: 10, ja: ['中国の排出量取引', '約$10', '中国の全国排出量取引の2025年平均（約71元）。'], en: ['China’s ETS', '≈$10', 'China’s national ETS, 2025 average (about CNY 71).'] },
+  { v: 19, ja: ['世界の平均', '約$19', '炭素価格の制度がある排出の、世界平均の価格（世界銀行、2025年）。'], en: ['World average', '≈$19', 'Average price across the world’s carbon pricing instruments (World Bank, 2025).'] },
+  { v: 84, ja: ['EU 排出量取引', '約$84', 'EU 排出量取引の2025年平均（約74ユーロ）。'], en: ['EU ETS', '≈$84', 'EU Emissions Trading System, 2025 average (about €74).'] },
+  { v: 145, ja: ['スウェーデンの炭素税', '約$145', '世界でも最も高い水準の炭素税（2025年4月時点）。'], en: ['Sweden’s carbon tax', '≈$145', 'One of the highest carbon taxes in the world (as of April 2025).'] },
+  { v: 190, ja: ['気候被害の推計', '約$190', '米国環境保護庁（EPA）が2023年に示した「炭素の社会的費用」。CO₂ 1トンが将来もたらす被害の推計で、税ではありません。'], en: ['Estimated damage', '≈$190', 'The US EPA’s 2023 “social cost of carbon”: an estimate of the future damage from one tonne of CO₂, not a tax.'] },
+];
+const DIV_SCALE = 6000;   // バーの目盛りは値段にかかわらず固定（値段を上げるとバーが伸びる）
 function renderDiv() {
-  const P = +$('cp').value, div = RETURN * MEAN * P, max = GRPS[2].t * P;
+  const P = +$('cp').value, div = RETURN * MEAN * P;
   $('cpO').textContent = '$' + P;
   const usd = v => '$' + fmt(Math.round(v));
+  const hit = PRICES.find(x => x.v === P);
+  $('presets').innerHTML = PRICES.map(x => `<button type="button" data-cp="${x.v}" aria-pressed="${x.v === P}">${x[lang][0]}<b>${x[lang][1]}</b></button>`).join('');
+  const near = PRICES.filter(x => Math.abs(x.v - P) <= Math.max(8, P * 0.2)).map(x => `${x[lang][0]} ${x[lang][1]}`);
+  $('pnote').innerHTML = hit ? hit[lang][2] : near.length ? (ja() ? '近い例：' : 'Close to: ') + near.join(' / ') : (ja() ? '上のボタンで、実際の値段の例を選べます。' : 'Use the buttons above for real-world prices.');
+  const pct = v => Math.max(0.4, v / DIV_SCALE * 100);
+  // 長いほうのバーの、短いほうを超えた部分をしま模様にして「差」を見せる
+  const bar = (v, other, c) => {
+    const w = pct(v), base = v > other ? pct(other) : w;
+    return `<div class="br"><i style="width:${base}%;background:${c}"></i>${v > other ? `<i class="gap" style="left:${base}%;width:${w - base}%;--c:${c}"></i>` : ''}<span style="left:calc(${w}% + 6px)">${usd(v)}</span></div>`;
+  };
   $('grps').innerHTML = GRPS.map(g => {
     const pay = g.t * P, net = div - pay;
     const cls = net > 0 ? 'p' : (net > -0.15 * div ? 'z' : 'm');
     const note = net > 0 ? (ja() ? '受け取る方が多い' : 'gets more back') : (cls === 'z' ? (ja() ? 'ほぼ損益の境目' : 'near break-even') : (ja() ? '払う方が多い' : 'pays more'));
-    const bar = (v, c) => { const w = Math.max(0.6, v / max * 100); return `<div class="br"><i style="width:${w}%;background:${c}"></i><span style="left:calc(${w}% + 6px)">${usd(v)}</span></div>`; };
     return `<div class="grp"><div class="t"><b>${g[lang]}</b><small>${ja() ? `1人あたり ${fmt(g.t, 1)} t/年` : `${fmt(g.t, 1)} t per person/yr`}</small></div>
-      <div class="bars">${bar(pay, 'var(--red)')}${bar(div, 'var(--green)')}</div>
+      <div class="bars">${bar(pay, div, 'var(--red)')}${bar(div, pay, 'var(--green)')}</div>
       <div class="net num ${cls}">${net > 0 ? '+' : '−'}${usd(Math.abs(net))}<small>${note}</small></div></div>`;
-  }).join('') + `<p class="small" style="margin:8px 0 0">${ja() ? `1人あたり・1年。還元は全員に <b>${usd(div)}</b>（世界平均の排出 約${fmt(MEAN, 1)} t × 値段 × 90%）。` : `Per person per year. Everyone receives <b>${usd(div)}</b> (world-average emissions ~${fmt(MEAN, 1)} t × price × 90%).`}</p>`;
+  }).join('') + `<div class="grp ax"><div></div><div class="bars axis">${[0, 2000, 4000, 6000].map(v => `<span style="left:calc((100% - 64px) * ${v / DIV_SCALE})">$${fmt(v)}</span>`).join('')}</div><div></div></div>`
+    + `<p class="small" style="margin:8px 0 0">${ja() ? `1人あたり・1年。還元は全員に <b>${usd(div)}</b>（世界平均の排出 約${fmt(MEAN, 1)} t × 値段 × 90%）。` : `Per person per year. Everyone receives <b>${usd(div)}</b> (world-average emissions ~${fmt(MEAN, 1)} t × price × 90%).`}</p>`;
 }
 
 // 提案の本体へのリンク：日本語表示では /steering/ja/ 以下へ
@@ -930,6 +969,7 @@ function setShare() {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.lang) setLang(b.dataset.lang);
+  else if (b.dataset.cp) { $('cp').value = b.dataset.cp; renderDiv(); }
   else if (b.id === 'copyLink') {
     navigator.clipboard?.writeText(shareUrl()).then(() => {
       const s = b.innerHTML; b.textContent = ja() ? 'コピーしました' : 'Copied'; setTimeout(() => (b.innerHTML = s), 1600);
