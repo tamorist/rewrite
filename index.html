@@ -66,6 +66,13 @@
   .nav::-webkit-scrollbar { display: none; }
   .nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
   .nav a:hover { color: var(--ink); }
+  .navsub { margin-left: auto; flex-shrink: 0; white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 12.5px; color: #2f5d8a; background: #e8eef5; border: 1px solid #c3d3e5; border-radius: 999px; padding: 5px 12px; }
+  .navsub:hover { border-color: #2f5d8a; }
+  .navsub + .hub { margin-left: 0; }
+  @media (max-width: 1000px) { .navsub { display: none; } .navsub + .hub { margin-left: auto; } }
+  .compan-mini { margin: 16px 0 0; font-size: 14px; }
+  .compan-mini a { color: #2f5d8a; font-weight: 700; text-decoration: none; border: 1px solid #c3d3e5; background: #e8eef5; border-radius: 999px; padding: 6px 14px; display: inline-block; }
+  .compan-mini a:hover { border-color: #2f5d8a; }
   .lang { margin-left: auto; display: flex; border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
   .lang button { font: inherit; font-size: 12px; background: transparent; color: var(--muted); border: 0; padding: 5px 10px; cursor: pointer; }
   .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
@@ -349,6 +356,7 @@
       <a href="#faq"><span class="ja">よくある疑問</span><span class="en">FAQ</span></a>
       <a href="#join"><span class="ja">参加する</span><span class="en">Join</span></a>
     </nav>
+    <a class="navsub" href="roles/" data-rl title="犯人探しの、その先へ / Beyond Blame"><span class="ja">補足：負担の分け方</span><span class="en">Companion</span></a>
     <a class="hub" href="https://tamorist.github.io/"><i aria-hidden="true"></i><span class="ja">すべてのサイト</span><span class="en">All sites</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
@@ -411,6 +419,7 @@
       <a href="#who" style="--c:var(--amber)"><span class="ic">🧑‍🤝‍🧑</span><b><span class="ja">③ 誰が：Youth GCC</span><span class="en">③ Who: Youth GCC</span></b><p><span class="ja">若者が運営し、くじ引きで選ばれた市民が熟議する、もう一つの政治の回路。</span><span class="en">A youth-led congress with a citizens’ assembly chosen by lot: a second circuit of politics.</span></p></a>
       <a href="#how" style="--c:var(--vio)"><span class="ic">📡</span><b><span class="ja">④ どのように：Platform</span><span class="en">④ How: the Platform</span></b><p><span class="ja">ばらばらの運動をつなぎ、支持を見える形にして、決定に届ける。</span><span class="en">Federate existing movements, make support visible, connect it to decisions.</span></p></a>
     </div>
+    <p class="compan-mini"><a href="roles/" data-rl><span class="ja">補足ページ：なぜこの負担の分け方なのか（犯人探しの、その先へ）→</span><span class="en">Companion page: why the load is shared this way (Beyond Blame) →</span></a></p>
   </div>
 </section>
 
@@ -788,6 +797,14 @@
   </div>
 </section>
 
+<!-- COMPANION（補足ページへの案内） -->
+<section style="padding:40px 0 0">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span class="ja">このページの補足</span><span class="en">Companion to this page</span></p>
+    <a class="compan" style="margin:0" href="roles/" data-rl><span><small><span class="ja">補足ページ</span><span class="en">COMPANION PAGE</span></small><b><span class="ja">犯人探しの、その先へ：負担の分け方の考え方</span><span class="en">Beyond Blame: how the load is shared, and why</span></b><span class="d"><span class="ja">なぜ化石燃料企業や富裕層だけに払わせないのか。なぜ消費を「贅沢」と「必需」に分類しないのか。上流から台所までの役割と、過去の受益者（BEI）を地図で。</span><span class="en">Why not make only fossil companies or the rich pay? Why not sort consumption into luxury and necessity? A map of roles from upstream to the kitchen, and of past beneficiaries (BEI).</span></span></span><span class="go"><span class="ja">読む →</span><span class="en">Read →</span></span></a>
+  </div>
+</section>
+
 <!-- CLIMATEWATCHMAN HUB -->
 <section class="hubband">
   <div class="wrap narrow">
@@ -841,8 +858,8 @@
 <footer>
   <div class="wrap">
     <p style="margin:0 0 8px"><span class="ja">プライバシー：閲覧数の計測に <a href="https://www.goatcounter.com/">GoatCounter</a> を使っています。Cookie を使わず、個人を特定しません。スライダーで選んだ内容は、どこにも送信されません。</span><span class="en">Privacy: page views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and does not identify visitors. Nothing you choose on the slider is sent anywhere.</span></p>
-    <span class="ja">ルールを書き換える / Tatsuya Mori（@ttmori）· 提案の本体：<a class="st" data-p="" href="https://tamorist.github.io/steering/">限界の内側で、舵を取る ↗</a> · コード <a href="https://github.com/tamorist/rewrite">MIT</a>、コンテンツ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 姉妹サイト：<a href="https://tamorist.github.io/tipping-point/">臨界点の手前で ↗</a>・<a href="https://tamorist.github.io/slow-war/">静かな戦争 ↗</a>・<a href="https://tamorist.github.io/83-billion/">830億の理由 ↗</a>・<a href="https://tamorist.github.io/enough/">足りる経済へ ↗</a> · すべてのサイト：<a href="https://tamorist.github.io/">ClimateWatchMan ↗</a></span>
-    <span class="en">Rewrite the Rules / Tatsuya Mori (@ttmori) · Full proposal: <a href="https://tamorist.github.io/steering/">Steering Within Limits ↗</a> · Code <a href="https://github.com/tamorist/rewrite">MIT</a>, content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Sister sites: <a href="https://tamorist.github.io/tipping-point/">Before the Tipping Point ↗</a> · <a href="https://tamorist.github.io/slow-war/">The Slow War ↗</a> · <a href="https://tamorist.github.io/83-billion/">83 Billion Reasons ↗</a> · <a href="https://tamorist.github.io/enough/">Enough for All ↗</a> · All sites: <a href="https://tamorist.github.io/">ClimateWatchMan ↗</a></span>
+    <span class="ja">ルールを書き換える / Tatsuya Mori（@ttmori）· 提案の本体：<a class="st" data-p="" href="https://tamorist.github.io/steering/">限界の内側で、舵を取る ↗</a> · 補足：<a href="roles/" data-rl>犯人探しの、その先へ</a> · コード <a href="https://github.com/tamorist/rewrite">MIT</a>、コンテンツ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 姉妹サイト：<a href="https://tamorist.github.io/tipping-point/">臨界点の手前で ↗</a>・<a href="https://tamorist.github.io/slow-war/">静かな戦争 ↗</a>・<a href="https://tamorist.github.io/83-billion/">830億の理由 ↗</a>・<a href="https://tamorist.github.io/enough/">足りる経済へ ↗</a> · すべてのサイト：<a href="https://tamorist.github.io/">ClimateWatchMan ↗</a></span>
+    <span class="en">Rewrite the Rules / Tatsuya Mori (@ttmori) · Full proposal: <a href="https://tamorist.github.io/steering/">Steering Within Limits ↗</a> · Companion: <a href="roles/" data-rl>Beyond Blame</a> · Code <a href="https://github.com/tamorist/rewrite">MIT</a>, content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Sister sites: <a href="https://tamorist.github.io/tipping-point/">Before the Tipping Point ↗</a> · <a href="https://tamorist.github.io/slow-war/">The Slow War ↗</a> · <a href="https://tamorist.github.io/83-billion/">83 Billion Reasons ↗</a> · <a href="https://tamorist.github.io/enough/">Enough for All ↗</a> · All sites: <a href="https://tamorist.github.io/">ClimateWatchMan ↗</a></span>
   </div>
 </footer>
 
