@@ -6,6 +6,7 @@ A single-page introduction to the proposal *Steering Within Limits* (<https://ta
 
 - `index.html` — the whole site (Japanese / English)
 - `og.png` / `og-en.png` — share images, Japanese / English (1200×630)
+- `roles/` — companion page *Beyond Blame* (犯人探しの、その先へ): how Planetary OS shares the load of the transition by role, and why (consumption is not sorted; past beneficiaries pay through BEI)
 
 Sister sites: [Before the Tipping Point](https://tamorist.github.io/tipping-point/) · [The Slow War](https://tamorist.github.io/slow-war/) · [83 Billion Reasons](https://tamorist.github.io/83-billion/) · [Enough for All](https://tamorist.github.io/enough/) · All sites: [ClimateWatchMan](https://tamorist.github.io/)
 

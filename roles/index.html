@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en" class="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Blame — a companion to Rewrite the Rules</title>
+<meta name="author" content="Tatsuya Mori (@ttmori)">
+<meta name="description" content="「あいつらが悪い」では気候危機は止まらない。上流から消費者までの相互依存を地図にし、決定権・受益・代替手段という3つのものさしで、移行の負担と保護を公平に分ける考え方を1ページで。Blaming a villain won’t stop the climate crisis. A map of who holds which lever, and a fair way to share the load of the transition.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beyond Blame — 犯人探しの、その先へ（Rewrite the Rules 補足）">
+<meta property="og:description" content="Blaming “them” won’t stop the crisis: costs bounce back as prices, and the fight freezes. Map the chain from the oil well to the kitchen, measure each role by power, benefit and alternatives, and share the load by role.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:site_name" content="Rewrite the Rules">
+<meta property="og:url" content="https://tamorist.github.io/rewrite/roles/">
+<meta property="og:image" content="https://tamorist.github.io/rewrite/roles/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blaming them won’t stop it. So share the load by role. / Beyond Blame">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ttmori">
+<link rel="canonical" href="https://tamorist.github.io/rewrite/roles/">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232f5d8a'/%3E%3Cpath d='M16 7v18M8 25h16' stroke='%23f6f2ea' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 11h18' stroke='%23f6f2ea' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 11l-3.5 7h7zM25 11l-3.5 7h7z' fill='%23f6f2ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f2ea; --bg2: #fffdf8; --bg3: #ece6da; --ink: #1d1f1c; --muted: #6b6a63; --faint: #d9d2c4;
+    --red: #b8402f; --amber: #c98a1e; --blue: #2f5d8a; --green: #2f6b4f; --teal: #1f6f78; --dark: #141614;
+    --acc: #2f5d8a; --acc2: #9cc3e8;
+    --t1: #b8402f; --t2: #c4722a; --t3: #8a7a2a; --t4a: #c9961a; --t4b: #2f5d8a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.8; font-size: 16px;
+    font-family: Inter, "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+  html.ja body { font-family: "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif; }
+  html.ja .en, html.en .ja { display: none !important; }
+  .num { font-family: Inter, -apple-system, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .serif { font-family: "Noto Serif JP", Georgia, serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 700px; }
+  a { color: var(--blue); }
+  section { padding: 88px 0; scroll-margin-top: 52px; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 700; }
+  .chapter { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 18px; font-weight: 900; color: color-mix(in srgb, var(--c) 78%, #000); letter-spacing: .04em; }
+  .chapter .cn { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c); color: #fff; font-size: 16px; letter-spacing: 0; }
+  .chapter::after { content: ""; flex: 1; max-width: 120px; height: 2px; background: var(--c); opacity: .35; margin-left: 4px; }
+  h2 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.35; margin: 0 0 18px; font-weight: 900; }
+  h3 { font-size: 18px; margin: 0 0 8px; line-height: 1.5; }
+  .lead { font-size: clamp(16px, 2.2vw, 18px); color: #3c3e39; margin: 0 0 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+  .ill { display: inline-block; font-size: 11px; font-weight: 700; color: var(--amber); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 2px; letter-spacing: .02em; white-space: nowrap; }
+  .card { background: var(--bg2); border: 1px solid var(--faint); border-radius: 16px; padding: 22px; margin-top: 28px; }
+  details.more { margin-top: 14px; font-size: 14px; }
+  details.more summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+  details.more[open] summary { margin-bottom: 8px; }
+  blockquote.pull { margin: 28px 0; padding: 0 0 0 18px; border-left: 3px solid var(--ink); font-size: clamp(17px, 2.4vw, 21px); font-weight: 700; line-height: 1.6; }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(246,242,234,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--faint); }
+  .top .wrap { display: flex; align-items: center; gap: 14px; height: 52px; font-size: 13px; }
+  .brand { font-weight: 900; text-decoration: none; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .brand .bsub { color: var(--muted); font-weight: 700; }
+  .companion { display: inline-block; font-size: 13px !important; color: #cfe0f0 !important; border: 1px solid #3a4a5a; background: #1a2430; border-radius: 999px; padding: 5px 14px; margin: 0 0 18px; }
+  .companion a { color: var(--acc2); }
+  .nav { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .nav a:hover { color: var(--ink); }
+  .lang { margin-left: auto; display: flex; border: 1px solid var(--faint); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+  .lang button { font: inherit; font-size: 12px; background: transparent; color: var(--muted); border: 0; padding: 5px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+  @media (max-width: 640px) { .nav { display: none; } }
+  .hub { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 12.5px; color: #f3efe6; background: var(--dark); border-radius: 999px; padding: 6px 12px 6px 10px; }
+  .hub:hover { background: #000; }
+  .hub i { width: 9px; height: 9px; border-radius: 50%; background: conic-gradient(#c75c1a 0 20%, #d23c2f 0 40%, #2f6b4f 0 60%, #5a4fa0 0 80%, #1f6f78 0); }
+  .hub + .lang { margin-left: 0; }
+  @media (max-width: 400px) { .hub { font-size: 12px; padding: 6px 10px 6px 8px; } }
+
+  /* hero */
+  .hero { background: var(--dark); color: #efece4; padding: 96px 0 72px; }
+  .hero .q { font-size: clamp(30px, 6vw, 58px); line-height: 1.35; font-weight: 900; margin: 0 0 22px; }
+  .hero .q .hl { color: var(--acc2); }
+  .hero .q .ib { display: inline-block; }
+  .hero p { color: #bdbab1; max-width: 680px; font-size: clamp(15px, 2.2vw, 18px); }
+  .hero p b { color: #efece4; }
+  .counter { margin: 36px 0 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .counter > div { border: 1px solid #2c302b; border-radius: 16px; padding: 20px 22px; background: #1b1e1a; }
+  .counter .k { font-size: 13px; color: #9d9a91; }
+  .counter .v { font-size: clamp(28px, 3.6vw, 40px); font-weight: 900; line-height: 1.15; margin: 8px 0 4px; }
+  .counter .s { font-size: 12.5px; color: #8d8a82; }
+  .counter .s b { color: #efece4; }
+  .hero .src { font-size: 12px; color: #807d75; margin-top: 10px; max-width: none; }
+  .scroll-cue { margin-top: 30px; display: inline-flex; gap: 8px; align-items: center; color: #efece4; text-decoration: none; font-weight: 700; border: 1px solid #3a3f39; border-radius: 999px; padding: 10px 18px; }
+  .scroll-cue:hover { background: #22261f; }
+  #cwrap[hidden] { display: none; }
+  .cshow { margin-top: 26px; font: inherit; font-size: 14px; font-weight: 700; color: #efece4; background: transparent; border: 1px dashed #4a4f48; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .cshow:hover { background: #22261f; }
+
+  /* ちきゅうさんの解説 あり／なし（姉妹サイト共通） */
+  .gpick { background: #fff; color: #1d1f1c; border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 12px 14px; margin: 18px 0 6px; max-width: 680px; font-size: 13px; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .gpick .gp-q { margin: 0 0 8px; font-weight: 700; font-size: 14px; color: #1d1f1c !important; }
+  .gpick .gp-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .gpick .gp-l { color: #6b6e66; font-size: 12.5px; }
+  .gpick button { font: inherit; font-size: 13.5px; text-align: left; background: #f4f1ea; color: #1d1f1c; border: 1px solid rgba(0,0,0,.14); border-radius: 10px; padding: 8px 12px; cursor: pointer; line-height: 1.4; }
+  .gpick button small { display: block; font-size: 11.5px; color: #6b6e66; font-weight: 400; }
+  .gpick button[aria-pressed="true"] { background: #1d1f1c; color: #fff; border-color: #1d1f1c; font-weight: 700; }
+  .gpick button[aria-pressed="true"] small { color: rgba(255,255,255,.75); }
+  .gpick.first .gp-l { display: none; }
+  .gpick:not(.first) { display: inline-block; padding: 6px 10px; border-radius: 999px; }
+  .gpick:not(.first) .gp-q, .gpick:not(.first) button small { display: none; }
+  .gpick:not(.first) button { padding: 3px 11px; border-radius: 999px; font-size: 12.5px; }
+  .gpick[hidden] { display: none !important; }
+  html.noguide .guide, html.noguide .sw-guide { display: none !important; }
+  .guide { display: flex; align-items: flex-end; gap: 10px; margin: 18px 0 22px; max-width: 680px; }
+  .guide .gchar { flex: 0 0 64px; width: 64px; height: 64px; }
+  .guide .gchar svg { width: 100%; height: 100%; display: block; }
+  .guide .bubble { position: relative; margin: 0 0 14px; background: #fff; color: var(--ink); border: 1px solid var(--faint); border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 14.5px; line-height: 1.75; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+  .guide .bubble b { color: #2f6b4f; }
+  .guide .bubble .nm { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+  .hero .guide { margin: 26px 0 8px; }
+  .hero .guide .gchar { flex-basis: 84px; width: 84px; height: 84px; }
+  .hero .guide .bubble { font-size: 15px; }
+
+  /* map */
+  .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 30px; }
+  .layers a { display: block; text-decoration: none; color: var(--ink); background: var(--bg2); border: 1px solid var(--faint); border-radius: 16px; padding: 18px; border-top: 4px solid var(--c); transition: transform .15s; }
+  .layers a:hover { transform: translateY(-2px); }
+  .layers .ic { font-size: 24px; }
+  .layers b { display: block; font-size: 16px; margin: 6px 0; line-height: 1.45; }
+  .layers p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  /* 1 blame */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+  .three > div { background: var(--bg2); border: 1px solid var(--faint); border-radius: 14px; padding: 16px 18px; font-size: 14px; }
+  .three b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .three .ic { font-size: 24px; }
+  @media (max-width: 720px) { .three { grid-template-columns: 1fr; } }
+  .bounce { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; align-items: stretch; margin-top: 18px; font-size: 13.5px; }
+  .bounce .b { background: var(--bg); border: 1px solid var(--faint); border-radius: 12px; padding: 10px 12px; line-height: 1.5; }
+  .bounce .b b { display: block; font-size: 14.5px; }
+  .bounce .b small { color: var(--muted); font-size: 12px; display: block; }
+  .bounce .b.r { border-color: #e2b3aa; background: #f8e9e5; }
+  .bounce .ar { display: grid; place-items: center; color: var(--muted); font-weight: 900; }
+  @media (max-width: 760px) { .bounce { grid-template-columns: 1fr; } .bounce .ar { transform: rotate(90deg); height: 22px; } }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 26px; border: 1px solid var(--faint); border-radius: 16px; overflow: hidden; }
+  .vs > div { padding: 18px 20px; font-size: 14.5px; }
+  .vs .x { background: #f6e6e1; }
+  .vs .o { background: #e3ecf5; }
+  .vs b.h { display: block; font-size: 16px; margin-bottom: 6px; }
+  .vs ul { margin: 0; padding-left: 18px; }
+  .vs li { margin: 4px 0; }
+  @media (max-width: 640px) { .vs { grid-template-columns: 1fr; } }
+
+  /* 2 split */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .split > div { background: var(--bg2); border: 1px solid var(--faint); border-radius: 16px; padding: 18px 20px; border-top: 5px solid var(--c); font-size: 14.5px; }
+  .split .k { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: color-mix(in srgb, var(--c) 80%, #000); }
+  .split h3 { font-size: 19px; margin: 2px 0 6px; }
+  .split ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+  .split .rule { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--faint); font-weight: 700; }
+  @media (max-width: 680px) { .split { grid-template-columns: 1fr; } }
+  .same { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 13.5px; }
+  .same > div { background: var(--bg); border: 1px solid var(--faint); border-radius: 12px; padding: 10px 12px; }
+  .same b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+  .same .l { display: flex; gap: 6px; align-items: baseline; margin: 2px 0; }
+  .same .l i { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; border-radius: 4px; padding: 0 5px; flex-shrink: 0; }
+  @media (max-width: 720px) { .same { grid-template-columns: 1fr; } }
+
+  /* 3 axes */
+  .axes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+  .axes > div { background: var(--bg2); border: 1px solid var(--faint); border-radius: 16px; padding: 18px; font-size: 14px; }
+  .axes .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 900; font-size: 14px; }
+  .axes b { display: block; font-size: 17px; margin: 8px 0 2px; }
+  .axes .q { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  .axes .dir { margin-top: 10px; font-size: 13px; font-weight: 700; background: var(--bg); border-radius: 8px; padding: 6px 10px; }
+  @media (max-width: 720px) { .axes { grid-template-columns: 1fr; } }
+
+  /* 4 roles: chain + detail */
+  .modes { display: inline-flex; background: var(--bg3); padding: 4px; border-radius: 12px; gap: 4px; margin: 20px 0 6px; flex-wrap: wrap; }
+  .modes button { font: inherit; font-size: 13.5px; font-weight: 700; border: 0; background: transparent; color: #3c3e39; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
+  .modes button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .modes button.bl[aria-pressed="true"] { background: var(--red); }
+  .chainbox { background: var(--bg2); border: 1px solid var(--faint); border-radius: 18px; padding: 18px; margin-top: 10px; position: relative; }
+  .chain { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1.15fr; align-items: center; }
+  .chain .ar { text-align: center; color: var(--muted); font-weight: 900; font-size: 18px; transition: opacity .25s; }
+  .chain .ends { display: grid; gap: 10px; }
+  .node { font: inherit; text-align: left; color: var(--ink); background: color-mix(in srgb, var(--c) 9%, #fff); border: 2px solid color-mix(in srgb, var(--c) 55%, #fff); border-radius: 14px; padding: 12px 12px 10px; cursor: pointer; transition: opacity .25s, box-shadow .2s, transform .15s, background .25s, border-color .25s; position: relative; width: 100%; }
+  .node:hover { transform: translateY(-1px); }
+  .node[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--c) 60%, transparent); }
+  .node .tr { font-size: 11px; font-weight: 700; color: color-mix(in srgb, var(--c) 80%, #000); letter-spacing: .04em; display: block; }
+  .node .rl { display: block; font-size: 15.5px; font-weight: 900; line-height: 1.35; margin: 2px 0; }
+  .node .tt { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .node .job { display: block; font-size: 12.5px; font-weight: 700; margin-top: 6px; color: color-mix(in srgb, var(--c) 85%, #000); }
+  .node .wt { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .pips.lv i { width: 12px; height: 12px; border-radius: 3px; }
+  .node .tag { display: none; position: absolute; top: -11px; right: 8px; font-size: 11px; font-weight: 900; color: #fff; background: var(--red); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .loopback { margin-top: 14px; border: 2px dashed #d98c80; border-radius: 12px; padding: 8px 12px; font-size: 13px; color: #8a3a2c; display: flex; gap: 8px; align-items: center; background: #fbf1ee; }
+  .loopback b { white-space: nowrap; }
+  .loopback .anim { display: inline-block; animation: pull 1.6s ease-in-out infinite; font-weight: 900; }
+  @keyframes pull { 50% { transform: translateX(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .loopback .anim { animation: none; } }
+  .blamebar { display: none; margin-top: 12px; background: #f6e6e1; border-left: 4px solid var(--red); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; }
+  .chainbox.blame .blamebar { display: block; }
+  .chainbox.blame .node:not(.tgt) { opacity: .38; background: #f0ede6; border-color: #d6d0c4; }
+  .chainbox.blame .node:not(.tgt) .pips i.on { background: #b5b0a5; border-color: #b5b0a5; }
+  .chainbox.blame .node.tgt { border-color: var(--red); background: #fbeeea; }
+  .chainbox.blame .node.tgt .tag { display: block; }
+  .chainbox.blame .node .job { visibility: hidden; }
+  .chainbox.blame .ar { opacity: .3; }
+  .chainbox.blame .node.ret { opacity: 1; border-style: dashed; border-color: var(--red); }
+  .chainbox.blame .node.ret .tag { display: block; background: #8a3a2c; }
+  @media (max-width: 820px) {
+    .chain { grid-template-columns: 1fr; gap: 0; }
+    .chain .ar { transform: rotate(90deg); height: 26px; line-height: 26px; }
+    .chain .ends { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 460px) { .chain .ends { grid-template-columns: 1fr; } }
+  .detail { background: var(--bg2); border: 1px solid var(--faint); border-top: 5px solid var(--c); border-radius: 16px; padding: 20px; margin-top: 14px; }
+  .detail .hd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; border-bottom: 1px solid var(--faint); padding-bottom: 10px; margin-bottom: 14px; }
+  .detail .hd small { display: block; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--c) 80%, #000); }
+  .detail .hd h3 { font-size: 21px; margin: 2px 0 0; }
+  .detail .hd .ex { font-size: 13px; color: var(--muted); }
+  .detail .wbadge { font-size: 12.5px; font-weight: 700; color: #fff; background: var(--c); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  .detail .ax3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .detail .ax3 > div { background: var(--bg); border: 1px solid var(--faint); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.6; }
+  .detail .ax3 .l { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+  .pips { display: inline-flex; gap: 3px; }
+  .pips i { width: 9px; height: 9px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--faint); }
+  .pips i.on { background: var(--c); border-color: var(--c); }
+  .detail .ax3 b { display: block; font-size: 14.5px; margin-top: 2px; }
+  @media (max-width: 680px) { .detail .ax3 { grid-template-columns: 1fr; } }
+  .detail .pol { background: #e8eef5; border-left: 4px solid var(--acc); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14.5px; margin-bottom: 10px; }
+  .detail .bs { background: #f8e9e5; border-left: 4px solid var(--red); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 14px; color: #6d2a20; }
+  .chainbox.blame + .detail .bs { font-size: 15px; font-weight: 500; }
+  table.mx { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  .mx th, .mx td { border-bottom: 1px solid var(--faint); padding: 8px 6px; text-align: left; vertical-align: middle; }
+  .mx th { font-size: 12px; color: var(--muted); }
+  .mx td:first-child { font-weight: 700; }
+  .mx td:first-child i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .tablewrap { overflow-x: auto; }
+
+  .stock { margin-top: 22px; background: var(--bg2); border: 1px solid var(--faint); border-top: 5px solid #5a4fa0; border-radius: 16px; padding: 20px; }
+  .stock .k { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: #4a3f8a; }
+  .stock h3 { font-size: 20px; margin: 2px 0 8px; }
+  .stock p { font-size: 14.5px; margin: 0 0 10px; }
+  .tl2 { display: grid; gap: 8px; margin: 14px 0; font-size: 13.5px; }
+  .tl2 > div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; }
+  .tl2 .lb { font-weight: 900; font-size: 13px; line-height: 1.35; }
+  .tl2 .lb small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; }
+  .tl2 .rw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tl2 .rw > span { background: var(--bg); border: 1px solid var(--faint); border-radius: 999px; padding: 4px 11px; font-weight: 700; }
+  .tl2 .rw > span.v { background: #ebe8f6; border-color: #c6bfe6; }
+  .tl2 .rw i { font-style: normal; color: var(--muted); font-weight: 900; }
+  @media (max-width: 560px) { .tl2 > div { grid-template-columns: 1fr; gap: 4px; } }
+  .stock ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  .stock li { margin: 4px 0; }
+
+  /* 5 steer */
+  .dogma { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: center; background: #f6e6e1; border: 1px solid #e2c3ba; border-radius: 18px; padding: 18px 20px; margin-top: 24px; }
+  .dogma b.h { display: block; font-size: 17px; color: #8a3a2c; }
+  .dogma ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+  .dogma s { color: #8a3a2c; }
+  .dogma svg { width: 100%; height: auto; display: block; }
+  @media (max-width: 680px) { .dogma { grid-template-columns: 1fr; } }
+  .steer3 { background: #e8eef5; border: 1px solid #c3d3e5; border-radius: 18px; padding: 18px 20px; margin-top: 14px; }
+  .steer3 b.h { display: block; font-size: 17px; color: #22466a; }
+  .steer3 .arch { text-align: center; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: #22466a; border: 2px solid #9fb8d3; border-bottom: 0; border-radius: 60px 60px 0 0; padding: 8px 10px 4px; margin: 12px 0 0; }
+  .s3 { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr; align-items: stretch; border: 2px solid #9fb8d3; border-top: 0; border-radius: 0 0 14px 14px; padding: 10px; background: rgba(255,255,255,.5); }
+  .s3 > div:not(.ar) { background: #fff; border: 1px solid #c3d3e5; border-top: 4px solid var(--c); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.55; }
+  .s3 .k { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: color-mix(in srgb, var(--c) 80%, #000); }
+  .s3 b { display: block; font-size: 16px; margin: 2px 0 4px; }
+  .s3 .here { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--acc); border-radius: 999px; padding: 1px 8px; }
+  .s3 .ar { display: grid; place-items: center; color: #5b7fa6; font-weight: 900; }
+  @media (max-width: 720px) { .s3 { grid-template-columns: 1fr; } .s3 .ar { transform: rotate(90deg); height: 22px; } }
+  table.link { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 14px; }
+  .link th, .link td { border-bottom: 1px solid var(--faint); padding: 9px 8px; text-align: left; vertical-align: top; }
+  .link th { font-size: 12px; color: var(--muted); }
+  .link td:first-child { font-weight: 700; white-space: nowrap; }
+  .link td:first-child i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+  /* faq */
+  .faq details { background: var(--bg2); border: 1px solid var(--faint); border-radius: 12px; padding: 12px 16px; margin-top: 10px; }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 15.5px; }
+  .faq details[open] summary { margin-bottom: 6px; }
+  .faq details p { margin: 0; font-size: 14.5px; }
+
+  /* next */
+  .why4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .why4 > div { background: var(--bg2); border: 1px solid var(--faint); border-radius: 14px; padding: 16px 18px; font-size: 14px; }
+  .why4 b { display: block; font-size: 16px; margin-bottom: 4px; }
+  @media (max-width: 640px) { .why4 { grid-template-columns: 1fr; } }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .cta a, .cta button { font: inherit; font-size: 14.5px; font-weight: 800; text-decoration: none; border-radius: 999px; padding: 11px 20px; border: 1px solid var(--acc); cursor: pointer; }
+  .cta a.p { background: var(--acc); color: #fff; }
+  .cta a.s, .cta button { background: transparent; color: var(--acc); }
+  .reads { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .reads a { display: block; text-decoration: none; color: var(--ink); background: var(--bg2); border: 1px solid var(--faint); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+  .reads a:hover { border-color: var(--acc); }
+  .reads a b { display: block; font-size: 15px; }
+  .reads a span.d { color: var(--muted); font-size: 13px; }
+  .reads a small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--acc); }
+
+  .honest { background: var(--bg3); }
+  .honest ul { padding-left: 18px; }
+  .honest li { margin: 8px 0; }
+  .srcs ol { font-size: 13px; padding-left: 22px; }
+  .srcs li { margin: 6px 0; }
+  .srcs .use { color: var(--muted); display: block; font-size: 12px; }
+  .srcs.src-collapsed ol > li:nth-child(n+5) { display: none; }
+  .src-toggle { margin-top: 10px; font: inherit; font-size: 13px; font-weight: 700; color: inherit; background: transparent; border: 1px solid rgba(128,128,128,.5); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+  .src-toggle:hover { border-color: var(--acc); }
+
+  .hubband { padding: 40px 0 8px; }
+  .hubcard { display: block; text-decoration: none; color: #f3efe6; background: var(--dark); border-radius: 20px; padding: 26px 26px 22px; }
+  .hubcard:hover { box-shadow: 0 10px 30px -12px rgba(0,0,0,.45); }
+  .hubcard .k { font-size: 12px; letter-spacing: .2em; color: #a9a6a0; font-weight: 700; }
+  .hubcard b.h { display: block; font-size: clamp(20px, 3.6vw, 27px); line-height: 1.4; margin: 6px 0 4px; }
+  .hubcard .d { display: block; color: #c9c6bf; font-size: 14px; }
+  .hubcard ol { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .hubcard li { border-top: 4px solid var(--c); background: rgba(255,255,255,.05); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; color: #c9c6bf; }
+  .hubcard li small { display: block; font-size: 11px; color: #8f8c86; }
+  .hubcard li.on { background: rgba(255,255,255,.14); color: #fff; font-weight: 700; }
+  .hubcard li.on small { color: #f3efe6; }
+  .hubcard .go { display: inline-block; font-weight: 800; font-size: 15px; background: #f3efe6; color: #141614; border-radius: 999px; padding: 9px 18px; }
+  @media (max-width: 760px) { .hubcard ol { grid-template-columns: 1fr 1fr; } }
+  .sister .card2 { display: flex; gap: 16px; align-items: center; text-decoration: none; color: var(--ink); background: var(--bg2); border: 1px solid var(--faint); border-radius: 16px; padding: 18px 20px; margin-top: 12px; }
+  .sister .card2:hover { border-color: var(--ink); }
+  .sister .card2 .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+  .sister .card2 .t { flex: 1; }
+  .sister .card2 b { display: block; font-size: 17px; }
+  .sister .card2 .d { display: block; font-size: 13.5px; color: var(--muted); }
+  .sister .card2 .go { font-weight: 700; font-size: 13px; white-space: nowrap; }
+  footer { padding: 32px 0 48px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--faint); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="../" data-rw><span class="ja">ルールを書き換える<span class="bsub"> › 補足</span></span><span class="en">Rewrite the Rules<span class="bsub"> › Companion</span></span></a>
+    <nav class="nav">
+      <a href="#blame"><span class="ja">犯人探しの限界</span><span class="en">Why blame fails</span></a>
+      <a href="#split"><span class="ja">使う量の差</span><span class="en">Heavy vs light use</span></a>
+      <a href="#axes"><span class="ja">3つのものさし</span><span class="en">Three yardsticks</span></a>
+      <a href="#roles"><span class="ja">役割の地図</span><span class="en">The role map</span></a>
+      <a href="#steer"><span class="ja">舵の取り方</span><span class="en">Steering</span></a>
+      <a href="#faq"><span class="ja">よくある疑問</span><span class="en">FAQ</span></a>
+      <a href="#next"><span class="ja">次へ</span><span class="en">Next</span></a>
+    </nav>
+    <a class="hub" href="https://tamorist.github.io/"><i aria-hidden="true"></i><span class="ja">すべてのサイト</span><span class="en">All sites</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="ja">日本語</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#807d75"><span class="ja">犯人探しの、その先へ</span><span class="en">Beyond Blame</span></p>
+    <p class="companion"><span class="ja"><a href="../" data-rw>「ルールを書き換える」</a>の補足ページ：負担の分け方の考え方</span><span class="en">A companion to <a href="../" data-rw>Rewrite the Rules</a>: how the load is shared, and why</span></p>
+    <h1 class="q serif">
+      <span class="ja"><span class="ib">「あいつらが悪い」</span><span class="ib">では、</span><span class="ib">止まらない。</span><br><span class="hl"><span class="ib">だから、</span><span class="ib">役割で分ける。</span></span></span>
+      <span class="en">Blaming “them” won’t stop it.<br><span class="hl">So share the load by role.</span></span>
+    </h1>
+    <p>
+      <span class="ja">化石燃料の会社が悪い。お金持ちが贅沢をしているから悪い。気持ちはよくわかります。でも、悪役を一人決めて叩くだけでは、コストは値上げとして私たちの暮らしに跳ね返り、対立が深まるだけで、排出は止まりません。油田から台所まで、社会はひと続きの<b>相互依存</b>でできているからです。必要なのは犯人探しではなく、<b>誰がどの「てこ」を握っているかを地図にし、負担と保護を、説明できるものさしで分けること</b>。このページは、<a href="../" data-rw style="color:var(--acc2)">「ルールを書き換える」</a>で紹介した提案C（Planetary OS）の負担の分け方が、なぜ公平と言えるのかを、社会のとらえ方から説明する補足です。</span>
+      <span class="en">The fossil fuel companies are to blame. The rich are to blame. The anger is understandable. But pick one villain and hit it, and the cost bounces back into everyday prices, the fight hardens, and emissions don’t stop — because from the oil well to the kitchen, society is one chain of <b>interdependence</b>. What we need is not a culprit but <b>a map of who holds which lever, and a way to share burden and protection that can be explained and argued over</b>. This companion to <a href="../" data-rw style="color:var(--acc2)">Rewrite the Rules</a> explains, from how we see society, why the way Proposal C (Planetary OS) shares the load is fair.</span>
+    </p>
+<div class="gpick first" id="guidePick" role="group" aria-label="Guide">
+  <p class="gp-q"><span class="ja">はじめに、読み方を選べます</span><span class="en">How would you like to read?</span></p>
+  <div class="gp-btns"><span class="gp-l"><span class="ja">ちきゅうさんの解説</span><span class="en">Little Earth’s guide</span></span>
+    <button data-guide-set="on">🌍 <span class="ja">解説あり</span><span class="en">Guide on</span><small><span class="ja">ちきゅうさんと、やさしい言葉で読む</span><span class="en">Read along with Little Earth, in plain words</span></small></button>
+    <button data-guide-set="off"><span class="ja">解説なし</span><span class="en">Guide off</span><small><span class="ja">データと本文だけで読む</span><span class="en">Just the data and the text</span></small></button>
+  </div>
+</div>
+<div class="guide hero-g"><span class="gchar" data-mood="smile"></span><p class="bubble"><span class="nm"><span class="ja">ちきゅうさん</span><span class="en">Little Earth</span></span><span class="ja">ここは、<b>だれを責めるか</b>じゃなくて、<b>だれが何を受け持つか</b>の話だよ。引っ越しのときって、重い家具は力のある人が運んで、小さい子は守られるよね。それと同じことを、社会でやってみよう。</span><span class="en">This page isn’t about <b>who to blame</b>, it’s about <b>who carries what</b>. When a family moves house, the strongest carry the heavy furniture and the little ones are kept safe. Let’s try the same thing as a society.</span></p></div>
+    <button class="cshow" id="cshow" hidden><span class="ja">数字で見る ↓</span><span class="en">See the numbers ↓</span></button>
+    <div id="cwrap">
+    <div class="counter">
+      <div>
+        <div class="k"><span class="ja">化石燃料とセメントの CO₂（2016〜2022年）のうち、57の生産者に結びつく割合</span><span class="en">Share of fossil fuel and cement CO₂ (2016–2022) traced to just 57 producers</span></div>
+        <div class="v num" style="color:#f0a090">80%</div>
+        <div class="s"><span class="ja"><b>蛇口を握る力</b>は一部に集中しています。ただし、この数字には売った燃料を<b>私たちが燃やした分</b>も入っています。上流と下流は、切り離せません。</span><span class="en"><b>Control of the tap</b> is concentrated. But this figure includes the fuel <b>we burned</b> after they sold it: upstream and downstream can’t be pulled apart.</span></div>
+      </div>
+      <div>
+        <div class="k"><span class="ja">世界の所得上位10%が出す排出の割合</span><span class="en">Share of emissions from the world’s top 10% by income</span></div>
+        <div class="v num" style="color:#f2c76a">48%</div>
+        <div class="s"><span class="ja">1人あたり年約29トン。エネルギーとモノの使用量は、<b>所得とともに急に増えます</b>。</span><span class="en">About 29 tonnes per person a year. Energy and material use <b>rise steeply with income</b>.</span></div>
+      </div>
+      <div>
+        <div class="k"><span class="ja">下位50%（約38億人）が出す排出の割合</span><span class="en">Share of emissions from the bottom 50% (about 3.8 billion people)</span></div>
+        <div class="v num" style="color:var(--acc2)">12%</div>
+        <div class="s"><span class="ja">1人あたり年約1.4トン。だから集めたお金を<b>全員に同額で返せば</b>、平均より使わない多くの人は、払う額より多く受け取ります。</span><span class="en">About 1.4 tonnes per person a year. So if the revenue is <b>returned in equal shares</b>, most people, who use less than average, get back more than they pay.</span></div>
+      </div>
+    </div>
+    <p class="src"><span class="ja">出典：Carbon Majors Database（InfluenceMap、2024年）／ Chancel (2022) と World Inequality Report 2022（2019年、消費ベース）。</span><span class="en">Sources: Carbon Majors Database (InfluenceMap, 2024); Chancel (2022) and World Inequality Report 2022 (2019, consumption-based).</span> <a href="#sources" style="color:#9d9a91"><span class="ja">出典</span><span class="en">Sources</span></a> · <a href="#honest" style="color:#9d9a91"><span class="ja">数字の限界</span><span class="en">Limits of the numbers</span></a></p>
+    </div>
+    <a class="scroll-cue" href="#map"><span class="ja">全体像を見る ↓</span><span class="en">See the whole idea ↓</span></a>
+  </div>
+</header>
+
+<!-- MAP -->
+<section id="map" style="padding-bottom:40px">
+  <div class="wrap">
+    <p class="eyebrow"><span class="ja">このページの道すじ</span><span class="en">The argument in five steps</span></p>
+    <h2><span class="ja">問うのは「誰が悪いか」ではなく、<br>「誰が何を受け持つか」。</span><span class="en">The question isn’t “who is guilty?”<br>It is “who carries what?”</span></h2>
+    <p class="lead narrow"><span class="ja">「ルールを書き換える」では、減らすほど得をするルールの提案（Planetary OS）を見ました。この補足では、その土台にある問い、つまり移行の<b>負担と保護をどう分けるか</b>という、いちばん揉めやすい問いを、5つのステップで整理します。上限・配当・BEI といった仕組みを、「なぜこう分けるのか」の側から見直すページです。</span><span class="en">Rewrite the Rules introduced a proposal for rules where cutting pays (Planetary OS). This companion takes on the question underneath it, the one people fight about most — <b>how to share the burden, and the protection, of the transition</b> — in five steps. It looks at the cap, the dividend and BEI from the side of “why share it this way?”.</span></p>
+    <div class="layers">
+      <a href="#blame" style="--c:var(--red)"><span class="ic">🎯</span><b><span class="ja">1. 犯人探しは、なぜ効かない</span><span class="en">1. Why blame doesn’t work</span></b><p><span class="ja">コストは値上げで跳ね返り、対立だけが残る</span><span class="en">Costs bounce back as prices; only the fight is left</span></p></a>
+      <a href="#split" style="--c:var(--t4a)"><span class="ic">✂️</span><b><span class="ja">2. 使う量の差は、値段と還元で</span><span class="en">2. Let price and dividend sort it</span></b><p><span class="ja">消費を分類せず、多く使う人ほど差し引きで負担</span><span class="en">No sorting of purchases: heavy users pay more on net</span></p></a>
+      <a href="#axes" style="--c:var(--acc)"><span class="ic">📏</span><b><span class="ja">3. 3つのものさし</span><span class="en">3. Three yardsticks</span></b><p><span class="ja">決定権・受益の偏り・代わりの手段</span><span class="en">Power to decide, unequal benefit, alternatives</span></p></a>
+      <a href="#roles" style="--c:var(--t2)"><span class="ic">🗺️</span><b><span class="ja">4. 役割の地図</span><span class="en">4. The role map</span></b><p><span class="ja">いまの流れの5つの役割と、過去の受益者</span><span class="en">Five roles in today’s flow, plus past beneficiaries</span></p></a>
+      <a href="#steer" style="--c:var(--teal)"><span class="ic">🧭</span><b><span class="ja">5. 舵の取り方</span><span class="en">5. How to steer</span></b><p><span class="ja">目標 → ルール → 自由、の3段階</span><span class="en">Goal → rules → freedom, in three steps</span></p></a>
+    </div>
+  </div>
+</section>
+
+<!-- 1 BLAME -->
+<section id="blame" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="chapter" style="--c:var(--red)"><span class="cn">1</span><span class="ja">犯人探しの限界</span><span class="en">Why blame fails</span></p>
+    <h2><span class="ja">悪役を叩いても、<br>しくみは動かない。</span><span class="en">Hitting a villain<br>doesn’t move the system.</span></h2>
+    <p class="lead narrow"><span class="ja">「化石燃料産業が悪い」「富裕層が悪い」。こうした言い方には、人を動かす力があります。でも、それだけで終わると、3つの壁にぶつかります。</span><span class="en">“It’s the fossil fuel industry.” “It’s the rich.” Lines like these move people. But if that is where it ends, they run into three walls.</span></p>
+    <div class="three">
+      <div><span class="ic">🕸️</span><b><span class="ja">つながりを切り捨てる</span><span class="en">It cuts the web</span></b><span class="ja">エネルギーの採掘から、素材・製造・物流、商品やサービス、日々の消費まで、産業と暮らしは何層にも依存し合っています。一か所だけを見ても、全体は見えません。</span><span class="en">From extraction to materials, manufacturing, logistics, products and daily life, industry and households depend on each other in many layers. Look at one spot and you miss the whole.</span></div>
+      <div><span class="ic">↩️</span><b><span class="ja">コストが跳ね返る</span><span class="en">Costs bounce back</span></b><span class="ja">一部にだけ圧力をかけても、コストは下流の価格に転嫁されます。暮らし方やインフラが変わらなければ需要は残り、その需要が上流をまた引っ張ります。</span><span class="en">Press on one part and the cost passes down into prices. If ways of living and infrastructure stay the same, demand stays, and that demand keeps pulling on the supply.</span></div>
+      <div><span class="ic">🧱</span><b><span class="ja">対立が固まる</span><span class="en">The conflict hardens</span></b><span class="ja">誰かを道徳的に断罪する構図は、強い反発と防衛反応を生みます。当事者が、現実的なルールづくりのテーブルにつけなくなります。</span><span class="en">Moral condemnation triggers backlash and defensiveness. The people who must agree on workable rules can no longer sit at the same table.</span></div>
+    </div>
+
+    <h3 style="margin-top:36px"><span class="ja">跳ね返りは、実際に起きてきた</span><span class="en">The bounce-back has really happened</span></h3>
+    <div class="bounce">
+      <div class="b"><b><span class="ja">燃料に一律の税</span><span class="en">A flat tax on fuel</span></b><small><span class="ja">守る仕組みや還元が見えないまま</span><span class="en">with no visible protection or rebate</span></small></div>
+      <div class="ar">→</div>
+      <div class="b"><b><span class="ja">ガソリン・軽油が値上がり</span><span class="en">Petrol and diesel cost more</span></b><small><span class="ja">コストは価格へ転嫁</span><span class="en">the cost is passed on</span></small></div>
+      <div class="ar">→</div>
+      <div class="b r"><b><span class="ja">車がないと暮らせない人を直撃</span><span class="en">It hits people who can’t live without a car</span></b><small><span class="ja">地方・郊外、通勤、家計に余裕のない世帯</span><span class="en">rural and suburban areas, commuters, tight budgets</span></small></div>
+      <div class="ar">→</div>
+      <div class="b r"><b><span class="ja">反発して撤回</span><span class="en">Backlash, then reversal</span></b><small><span class="ja">フランスの「黄色いベスト運動」（2018年）</span><span class="en">France’s “yellow vests” (2018)</span></small></div>
+    </div>
+    <p class="small narrow" style="margin-top:10px"><span class="ja">フランスでは2018年11月、燃料税の引き上げに対する抗議が全国に広がり、政府は翌月、引き上げを撤回しました。気候対策そのものへの反対というより、「負担が生活必需の側にのしかかる」設計への反発でした。</span><span class="en">In France in November 2018, protests against a fuel-tax rise spread nationwide, and the government withdrew the rise the following month. It was less a rejection of climate action than of a design that put the weight on everyday necessities.</span></p>
+<div class="guide"><span class="gchar" data-mood="worry"></span><p class="bubble"><span class="ja">「悪いのはあの人たち」って言いたくなる気持ち、わかるよ。でも、叩かれた側は値段を上げるだけかもしれない。<b>そのお金を払うのは、結局ふつうに暮らす人</b>になっちゃうんだ。</span><span class="en">I get the urge to say “it’s their fault”. But the ones being hit may just raise their prices. <b>And the people who end up paying are ordinary households.</b></span></p></div>
+
+    <div class="vs">
+      <div class="x"><b class="h">✕ <span class="ja">単一の標的に絞った場合</span><span class="en">Aiming at a single target</span></b>
+        <ul class="ja"><li>「あいつらが悪い、全部払わせろ」</li><li>叩かれない層の役割は、議論の外に放置</li><li>コストは値上げとして暮らしに戻る</li><li>対立が固まり、ルールづくりが止まる</li></ul>
+        <ul class="en"><li>“They’re to blame — make them pay for everything”</li><li>Everyone else’s role is left out of the debate</li><li>Costs come back as higher prices</li><li>The conflict hardens and rule-making stalls</li></ul></div>
+      <div class="o"><b class="h">◎ <span class="ja">役割で分けた場合</span><span class="en">Sharing by role</span></b>
+        <ul class="ja"><li>つながり全体を、共通の地図として見る</li><li>決定権・受益・代わりの手段で、重さを決める</li><li>重い役は「これからを変える」ことで担う</li><li>集めたお金を市民に返し、使う量が少ない人は差し引きでプラスに</li></ul>
+        <ul class="en"><li>See the whole chain as a shared map</li><li>Set the weight by power, benefit and alternatives</li><li>Heavy roles are carried by changing what comes next</li><li>Return the revenue to citizens, so light users come out ahead</li></ul></div>
+    </div>
+    <blockquote class="pull"><span class="ja">必要なのは、断罪ではなく、<br>相互依存を見えるようにし、役割と負担を透明に設計すること。</span><span class="en">What we need is not a verdict,<br>but a visible web and a transparent design of roles and burdens.</span></blockquote>
+  </div>
+</section>
+
+<!-- 2 SPLIT -->
+<section id="split">
+  <div class="wrap">
+    <p class="chapter" style="--c:var(--t4a)"><span class="cn">2</span><span class="ja">使う量の差</span><span class="en">Heavy and light use</span></p>
+    <h2><span class="ja">「消費者」は、ひとかたまりではない。<br>でも、消費を分類はしない。</span><span class="en">“Consumers” are not one block.<br>But we don’t sort what they buy.</span></h2>
+    <p class="lead narrow"><span class="ja">全員を同じように責める「一律の負担」も、消費者を完全に外して「企業だけの責任」にする議論も、現実とは噛み合いません。使う量には大きな差があるからです。では、たくさん使う人に重く負担してもらうには、「これは贅沢、これは必需品」と誰かが判定するしかないのでしょうか？</span><span class="en">Blaming everyone equally doesn’t match reality — and neither does letting consumers off and calling it “only the companies’ fault”, because use differs hugely from person to person. So must someone rule “this is luxury, that is a necessity” to make heavy users carry more?</span></p>
+    <div class="split">
+      <div style="--c:var(--red)"><span class="k"><span class="ja">✕ とらない方法</span><span class="en">✕ NOT THIS</span></span>
+        <h3><span class="ja">行政が「贅沢」と「必需」を判定する</span><span class="en">Officials rule what is luxury and what is necessary</span></h3>
+        <ul class="ja"><li>何を買ったかを、誰かが見張る必要がある</li><li>同じ車・暖房・飛行機でも、状況しだいで意味が変わる（下の例）</li><li>線引きのたびに争いになり、境界線の内側の「自由」と矛盾する</li></ul>
+        <ul class="en"><li>Someone has to watch what people buy</li><li>The same car, heating or flight means different things in different lives (see below)</li><li>Every line drawn becomes a fight, and clashes with freedom inside the boundary</li></ul>
+      </div>
+      <div style="--c:var(--t4b)"><span class="k"><span class="ja">◎ 提案C のしくみ</span><span class="en">◎ HOW PROPOSAL C DOES IT</span></span>
+        <h3><span class="ja">値段と還元で、差は自然につく</span><span class="en">Price and dividend sort it out on their own</span></h3>
+        <ul class="ja"><li>化石燃料の<b>入り口（採掘・輸入）</b>に上限をかけると、炭素の値段が商品に乗る。<b>使った分だけ</b>、誰もが払う</li><li>集めたお金の90%を、市民に返す（60%は全員に同額、40%は使う量が少ない人に多め）</li><li>差し引きすると、<b>たくさん使う人ほど負担が増え、少なく使う人はプラス</b>になる</li></ul>
+        <ul class="en"><li>A cap at the <b>point where fossil fuels enter</b> (extraction and import) puts a carbon price into products: everyone pays <b>in proportion to use</b></li><li>90% of the revenue goes back to citizens (60% in equal shares, 40% weighted toward people who use less)</li><li>On net, <b>heavy users pay more and light users come out ahead</b></li></ul>
+        <div class="rule"><span class="ja">→ 個人を監視しない。消費を分類しない。特別な課税もしない。</span><span class="en">→ No monitoring of individuals. No sorting of purchases. No special tax.</span></div>
+      </div>
+    </div>
+    <h3 style="margin-top:30px"><span class="ja">同じものでも、意味は暮らしによって違う</span><span class="en">The same thing means different things in different lives</span></h3>
+    <div class="same">
+      <div><b>🚗 <span class="ja">車</span><span class="en">A car</span></b>
+        <div class="l"><i style="background:var(--t4b)">少</i><span class="ja">バスも電車もない地域での通勤</span><span class="en">Commuting where there is no bus or train</span></div>
+        <div class="l"><i style="background:var(--t4a)">多</i><span class="ja">電車で行ける都心で、大型車を何台も</span><span class="en">Several large cars in a city well served by rail</span></div></div>
+      <div><b>🔥 <span class="ja">暖房</span><span class="en">Heating</span></b>
+        <div class="l"><i style="background:var(--t4b)">少</i><span class="ja">寒い地域の、ふつうの家の暖房</span><span class="en">Heating an ordinary home in a cold region</span></div>
+        <div class="l"><i style="background:var(--t4a)">多</i><span class="ja">大邸宅の屋外プールを一年中温める</span><span class="en">Heating a mansion’s outdoor pool all year</span></div></div>
+      <div><b>✈️ <span class="ja">飛行機</span><span class="en">Flying</span></b>
+        <div class="l"><i style="background:var(--t4b)">少</i><span class="ja">離島の通院、たまの帰省</span><span class="en">Island hospital trips, the occasional visit home</span></div>
+        <div class="l"><i style="background:var(--t4a)">多</i><span class="ja">毎月の長距離レジャー、プライベートジェット</span><span class="en">Monthly long-haul holidays, private jets</span></div></div>
+    </div>
+    <p class="small narrow" style="margin-top:12px"><span class="ja">だから「ものの種類」で線を引くのは無理があります。提案C では、値段はどれも同じように乗り、違いは<b>使う量</b>で自然に出ます。代わりの手段が乏しい事情は、配当の40%部分の<b>補正</b>で配慮します（寒い地域、公共交通の少ない地域、医療や障害の必要など。比べるのは1人あたり）。使うのは電気・ガスの年間合計や車の種類など、すでにある大まかなデータだけで、何を買ったかは追跡しません。さらに、損益の境目にいる世帯には上乗せをして、<b>少なくとも7割の世帯が差し引きプラス</b>になるようにします（過半数受益ルール）。</span><span class="en">So drawing the line by type of good doesn’t work. In Proposal C the price lands the same way on everything, and the difference comes from <b>how much</b> is used. Where people have few alternatives, the 40% part of the dividend is <b>adjusted</b> (cold climates, areas with little public transport, medical or disability needs; compared per person). It uses only coarse data that already exists, such as annual electricity and gas totals and vehicle type, and never tracks purchases. On top of that, households just short of break-even get a top-up so that <b>at least 70% of households come out ahead</b> (the majority-benefit rule).</span><span class="ill"><span class="ja">数値は一例</span><span class="en">figures illustrative</span></span></p>
+<div class="guide"><span class="gchar" data-mood="smile"></span><p class="bubble"><span class="ja">だれも「これは贅沢」って決めつけないんだ。<b>たくさん使えば、そのぶん多く払う。少なく使えば、お釣りが来る。</b>人を見張らなくても、しくみが公平に分けてくれるんだよ。</span><span class="en">Nobody gets to label your purchases as “luxury”. <b>Use a lot, and you pay more; use a little, and you get change back.</b> The system shares the load fairly without watching anyone.</span></p></div>
+  </div>
+</section>
+
+<!-- 3 AXES -->
+<section id="axes" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="chapter" style="--c:var(--acc)"><span class="cn">3</span><span class="ja">3つのものさし</span><span class="en">Three yardsticks</span></p>
+    <h2><span class="ja">重さを決めるのは、善悪ではなく、<br>しくみの中の「位置」。</span><span class="en">Weight comes not from good and evil,<br>but from position in the system.</span></h2>
+    <p class="lead narrow"><span class="ja">上流・中流・下流・消費者の「責任の重さ」を、道徳の点数ではなく、次の3つの<b>構造的な</b>ものさしで測ります。どれも、議論して確かめることができます。</span><span class="en">Each layer’s weight is measured not as a moral score but with three <b>structural</b> yardsticks — each of them open to argument and checking.</span></p>
+    <div class="axes">
+      <div><span class="n">1</span><b><span class="ja">構造的な決定権</span><span class="en">Power to decide</span></b><p class="q"><span class="ja">何を供給し、何を「標準」にするかを左右できるか？</span><span class="en">Can it shape what gets supplied, and what becomes the default?</span></p>
+        <span class="ja">インフラ・投資・選択肢を設計する力。この力が大きいほど、これからの構造を変える責任が重くなります。</span><span class="en">The power to shape infrastructure, investment and the options on offer. The more of it, the greater the duty to change the structure ahead.</span>
+        <div class="dir"><span class="ja">大きいほど → 重く</span><span class="en">More → heavier</span></div></div>
+      <div><span class="n">2</span><b><span class="ja">受益の偏り</span><span class="en">Unequal benefit</span></b><p class="q"><span class="ja">いまのしくみから、どれだけ多く得ているか？</span><span class="en">How much does it gain from the system as it is?</span></p>
+        <span class="ja">既存のしくみからの便益や、資源の使いすぎの度合い。行きすぎた恩恵には、それに見合った負担がつきます。</span><span class="en">The benefits drawn from the current system, and how far resource use runs to excess. Outsized gains carry a matching share of the burden.</span>
+        <div class="dir"><span class="ja">大きいほど → 重く</span><span class="en">More → heavier</span></div></div>
+      <div><span class="n">3</span><b><span class="ja">代わりの手段（逃げ場）</span><span class="en">Alternatives (a way out)</span></b><p class="q"><span class="ja">いまの依存から抜け出す選択肢が、どれだけあるか？</span><span class="en">How many real options are there for getting out of today’s dependence?</span></p>
+        <span class="ja">技術・お金・地理の面での選択肢。交通の少ない地域、寒い地域、家計に余裕のない世帯など、選択肢が乏しい人には配慮と支援が要ります。</span><span class="en">Technical, financial and geographic options. Where they are scarce — few transport links, a cold climate, a tight household budget — support is needed, not pressure.</span>
+        <div class="dir"><span class="ja">多いほど → 重く／少ないほど → 守る</span><span class="en">More → heavier · fewer → protect</span></div></div>
+    </div>
+<div class="guide"><span class="gchar" data-mood="happy"></span><p class="bubble"><span class="ja">「あの人は悪い人だから重い」じゃなくて、「<b>あの人はハンドルを握っていて、得もしていて、別の道も選べるから重い</b>」。理由が見えると、納得しやすくなるよね。</span><span class="en">Not “they’re bad, so they carry more”, but “<b>they hold the wheel, they gain the most, and they have other roads to take — so they carry more</b>”. When the reasons are visible, it’s easier to agree.</span></p></div>
+  </div>
+</section>
+
+<!-- 4 ROLES -->
+<section id="roles">
+  <div class="wrap">
+    <p class="chapter" style="--c:var(--t2)"><span class="cn">4</span><span class="ja">役割の地図</span><span class="en">The role map</span></p>
+    <h2><span class="ja">蛇口から台所まで。<br>新しい暮らしへの「引っ越し分担表」。</span><span class="en">From the tap to the kitchen:<br>a chore chart for moving house.</span></h2>
+    <p class="lead narrow"><span class="ja">エネルギーと素材は、上流から下流へ流れます。そして下流の需要が、上流を引っ張り続けます。この流れの上で、3つのものさしを当てはめると、5つの役割が見えてきます。<b>役割をクリックすると</b>、ものさしの評価と、制度の方向性がわかります。</span><span class="en">Energy and materials flow from upstream to downstream — and downstream demand keeps pulling on upstream. Apply the three yardsticks along this flow and five roles appear. <b>Click a role</b> to see how it measures up and what kind of rules fit it.</span></p>
+    <div class="modes" role="group" aria-label="View">
+      <button data-mode="role" aria-pressed="true"><span class="ja">◎ 役割で分けた場合</span><span class="en">◎ Sharing by role</span></button>
+      <button data-mode="blame" class="bl" aria-pressed="false"><span class="ja">✕ 単一の標的に絞った場合（盲点を見る）</span><span class="en">✕ Aiming at a single target (see the blind spots)</span></button>
+    </div>
+    <div class="chainbox" id="chainbox">
+      <div class="chain" id="chain"></div>
+      <div class="loopback"><span class="anim">⟵</span><span><b><span class="ja">需要のフィードバック：</span><span class="en">Demand feedback: </span></b><span class="ja">下流の消費が、上流の採掘と供給を引っ張り続ける。暮らしとインフラが変わらなければ、蛇口は閉まりません。</span><span class="en">downstream consumption keeps pulling on extraction and supply. Unless daily life and infrastructure change, the tap doesn’t close.</span></span></div>
+      <div class="blamebar"><span class="ja"><b>単一の標的に絞った場合：</b>狙われるのは赤い2つだけ。中流の作り方も、商品の「標準」も議論の外。そして上流へのコストは値上げとなり、<b>守るべき「普通に暮らす人」に跳ね返ります。</b></span><span class="en"><b>Aiming at a single target,</b> only the two red roles are in view. How basic materials are made, and which products are the default, are left out of the debate. Costs placed on upstream turn into higher prices and <b>bounce back onto everyday households — the people who should be protected.</b></span></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <p class="small" style="margin-top:8px"><span class="ja">「重さ」の高・中・低は、3つのものさしから読んだ<b>私たちの段階分け</b>で、測った値ではありません。</span><span class="en">High, medium and low weights are <b>our own reading</b> of the three yardsticks, not measurements.</span><span class="ill"><span class="ja">私たちの読み</span><span class="en">our reading</span></span></p>
+    <details class="more">
+      <summary><span class="ja">5つの役割を一覧で見る</span><span class="en">See all five roles in one table</span></summary>
+      <div class="tablewrap"><table class="mx" id="mx"></table></div>
+    </details>
+
+    <div class="stock">
+      <span class="k"><span class="ja">もうひとつの時間軸</span><span class="en">THE OTHER TIME AXIS</span></span>
+      <h3><span class="ja">いまの流れ（フロー）と、過去の蓄積（ストック）</span><span class="en">Today’s flow, and the stock built up in the past</span></h3>
+      <p><span class="ja">上の地図は、<b>いま</b>流れているエネルギーとお金の役割分担です。でも大気中の CO₂ は何世代もかけて積み上がり、その上に大きな富と利益が築かれてきました。提案C は、この<b>過去の受益</b>にも負担を求めます。それが BEI（過去の受益者の負担）です。</span><span class="en">The map above shows roles in the energy and money flowing <b>now</b>. But the CO₂ in the air built up over generations, and large fortunes and profits were built on it. Proposal C also asks for a share from these <b>past gains</b>: that is BEI, the contribution from past beneficiaries.</span></p>
+      <div class="tl2">
+        <div><span class="lb"><span class="ja">フロー</span><span class="en">Flow</span><small><span class="ja">いまの排出</span><span class="en">today’s emissions</span></small></span><span class="rw"><span><span class="ja">上流の上限</span><span class="en">Upstream cap</span></span><i>→</i><span><span class="ja">競売の収入</span><span class="en">Auction revenue</span></span><i>→</i><span><span class="ja">市民配当 90%・公正な移行 10%</span><span class="en">Citizen dividend 90% · just transition 10%</span></span></span></div>
+        <div><span class="lb"><span class="ja">ストック</span><span class="en">Stock</span><small><span class="ja">過去の蓄積</span><span class="en">what built up</span></small></span><span class="rw"><span class="v"><span class="ja">大きな資産・大企業の利益</span><span class="en">Large wealth · big-company profits</span></span><i>→</i><span class="v">BEI<span class="ja">（薄く、広く）</span><span class="en"> (thin and broad)</span></span><i>→</i><span class="v"><span class="ja">長期の基金 PTE</span><span class="en">Long-term fund, PTE</span></span></span></div>
+      </div>
+      <ul class="ja">
+        <li><b>対象は、化石経済の受益者。</b>世界の上位1%の資産に年0.3〜0.5%、世界の大手上場企業2,000社の利益に約5%。世界全体で年約1兆ドル規模（一例）。</li>
+        <li><b>化石燃料業界だけを狙い撃ちにしない。</b>化石燃料に支えられた経済から得た富と利益に、広く薄く求める。</li>
+        <li><b>一般の納税者には課さない。</b>そして、富裕層を罰するためのものではない。低い税率で、広く負担してもらうしくみ。</li>
+        <li><b>使い道は PTE で。</b>参加国への投資と保証、気候の影響を受けやすい国への支援、独立した科学、企業や地域への「足るを知る」報酬、市民配当の上乗せなど。</li>
+      </ul>
+      <ul class="en">
+        <li><b>It falls on beneficiaries of the fossil economy:</b> 0.3–0.5% a year on the wealth of the world’s top 1%, and about 5% on the profits of the world’s 2,000 largest listed companies — on the order of USD 1 trillion a year worldwide (illustrative).</li>
+        <li><b>It doesn’t single out the fossil fuel industry.</b> It asks broadly, and thinly, of the wealth and profits built on a fossil-fuelled economy.</li>
+        <li><b>It does not fall on ordinary taxpayers</b> — and it is not a punishment of the rich. It is a low rate, spread widely.</li>
+        <li><b>It flows into the PTE,</b> which funds investment and guarantees for members, support for climate-vulnerable countries, independent science, sufficiency rewards for firms and regions, and a top-up to the citizen dividend.</li>
+      </ul>
+      <p class="small" style="margin:10px 0 0"><span class="ja">税率と金額は提案C（§4.1）の一例で、世界全体で導入した場合の試算です。</span><span class="en">Rates and amounts are illustrative figures from Proposal C (§4.1), assuming worldwide adoption.</span><span class="ill"><span class="ja">一例</span><span class="en">illustrative</span></span></p>
+    </div>
+<div class="guide"><span class="gchar" data-mood="smile"></span><p class="bubble"><span class="ja">いちばん重いのは<b>蛇口を握る人</b>。でも、その役目は「罰金を払うこと」より、<b>次の蛇口（きれいなエネルギー）を作ること</b>なんだ。そして、普通に暮らす人は、<b>お釣りを受け取る側</b>だよ。</span><span class="en">The heaviest role belongs to <b>those holding the tap</b>. But their job is less “pay a fine” than <b>“build the next tap” — clean energy</b>. And everyday households are <b>the ones who get the change back</b>.</span></p></div>
+  </div>
+</section>
+
+<!-- 5 STEER -->
+<section id="steer" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="chapter" style="--c:var(--teal)"><span class="cn">5</span><span class="ja">舵の取り方</span><span class="en">How to steer</span></p>
+    <h2><span class="ja">ブレーキのない車から、<br>限界の内側で舵を取る車へ。</span><span class="en">From a car with no brakes<br>to steering within limits.</span></h2>
+    <p class="lead narrow"><span class="ja">役割の分け方は、それだけでは動きません。社会と経済をどう「操縦」するか、という大きな枠組みの中に置く必要があります。</span><span class="en">A fair split of roles does nothing on its own. It has to sit inside a bigger frame: how a society and its economy are steered.</span></p>
+    <div class="dogma">
+      <div><b class="h">✕ <span class="ja">いまのドグマ：ブレーキのない車</span><span class="en">Today’s dogma: a car with no brakes</span></b>
+        <ul class="ja"><li><s>1. 目標を決める</s>（省略）</li><li><s>2. ルールにする</s>（省略）</li><li>3. 「自由に」走る → 気づけば崖に向かって暴走</li></ul>
+        <ul class="en"><li><s>1. Set the goal</s> (skipped)</li><li><s>2. Code the rules</s> (skipped)</li><li>3. Drive “freely” → heading straight for a cliff</li></ul></div>
+      <svg viewBox="0 0 360 170" role="img" aria-label="A car speeding up a slope toward a cliff">
+        <path d="M0 160 L250 70 L250 170 L0 170 Z" fill="#e9c8bd"/>
+        <path d="M250 70 L268 58 L262 92 L280 104 L272 170 L250 170 Z" fill="#c2573f"/>
+        <path d="M250 70 L268 58" stroke="#8a3a2c" stroke-width="2"/>
+        <g transform="translate(120 96) rotate(-20)">
+          <rect x="0" y="0" width="74" height="24" rx="9" fill="#fff" stroke="#8a3a2c" stroke-width="2"/>
+          <path d="M14 0 L24 -14 L52 -14 L62 0" fill="#fff" stroke="#8a3a2c" stroke-width="2"/>
+          <circle cx="16" cy="25" r="7" fill="#3c3e39"/><circle cx="58" cy="25" r="7" fill="#3c3e39"/>
+        </g>
+        <path d="M70 120 L106 107 M64 134 L100 121 M78 144 L104 134" stroke="#8a3a2c" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        <text x="300" y="60" font-size="15" font-weight="900" fill="#8a3a2c" text-anchor="middle" class="ja-svg">崖</text>
+        <text x="300" y="80" font-size="11" font-weight="700" fill="#8a3a2c" text-anchor="middle">CLIFF</text>
+        <text x="306" y="128" font-size="10" fill="#8a3a2c" text-anchor="middle"><tspan x="306" dy="0">climate</tspan><tspan x="306" dy="13">collapse</tspan></text>
+      </svg>
+    </div>
+    <div class="steer3">
+      <b class="h">✓ <span class="ja">限界の内側で舵を取る：3段階の制御</span><span class="en">Steering Within Limits: three-step control</span></b>
+      <div class="arch"><span class="ja">最大限の繁栄と幸福</span><span class="en">MAXIMUM PROSPERITY AND WELL-BEING</span></div>
+      <div class="s3">
+        <div style="--c:#2f5d8a"><span class="k"><span class="ja">ステップ1</span><span class="en">STEP 1</span></span><b><span class="ja">目標を決める</span><span class="en">Set the goal</span></b><span class="ja">安全な限界（使ってよい炭素の量など）を、民主的に決める。</span><span class="en">Decide the safe limits (such as how much carbon we can still emit) democratically.</span></div>
+        <div class="ar">→</div>
+        <div style="--c:#1f6f78"><span class="k"><span class="ja">ステップ2</span><span class="en">STEP 2</span></span><b><span class="ja">ルールにする</span><span class="en">Code the rules</span></b><span class="ja">透明で開かれた基準と上限を設ける。誰が何を受け持つかも、ここで決める。</span><span class="en">Set open, transparent standards and caps — including who carries what.</span><br><span class="here"><span class="ja">このページの役割分担はここ</span><span class="en">This page’s role map lives here</span></span></div>
+        <div class="ar">→</div>
+        <div style="--c:#2f6b4f"><span class="k"><span class="ja">ステップ3</span><span class="en">STEP 3</span></span><b><span class="ja">自由に動く</span><span class="en">Operate freely</span></b><span class="ja">境界線の内側では、市場も暮らしも、最大限の自由を楽しむ。</span><span class="en">Inside the boundary, markets and people enjoy as much freedom as possible.</span></div>
+      </div>
+    </div>
+    <p class="narrow" style="margin-top:20px;font-size:15px"><span class="ja">自由をなくす話ではありません。<b>ブレーキとハンドルがあるから、安心してアクセルを踏める</b>のです。役割分担は、ステップ2の「ルール」の中身の一部です。</span><span class="en">This is not about taking freedom away. <b>It is the brakes and the steering wheel that let you press the accelerator with confidence.</b> The role map is part of what goes into Step 2, the rules.</span></p>
+
+    <h3 style="margin-top:34px"><span class="ja">役割と、具体的なルールの案のつながり</span><span class="en">How the roles connect to a concrete set of rules</span></h3>
+    <p class="small narrow" style="margin:0"><span class="ja">作者の提案「限界の内側で、舵を取る」の提案C（Planetary OS。姉妹サイト「ルールを書き換える」で紹介）のしくみと、役割の対応を、私たちが整理したものです。</span><span class="en">Our own mapping of the roles onto the mechanisms of Proposal C (Planetary OS) in the author’s <i>Steering Within Limits</i> (introduced on the sister site Rewrite the Rules).</span><span class="ill"><span class="ja">私たちの整理</span><span class="en">our mapping</span></span></p>
+    <div class="tablewrap"><table class="link">
+      <thead><tr><th><span class="ja">役割</span><span class="en">Role</span></th><th><span class="ja">提案の中のしくみ（一例）</span><span class="en">Mechanism in the proposal (illustrative)</span></th></tr></thead>
+      <tbody>
+        <tr><td><i style="background:var(--t1)"></i><span class="ja">蛇口を握る人</span><span class="en">Holding the tap</span></td><td><span class="ja">採掘・輸入の地点と大きな排出源に総量の上限。すべて競売、毎年下がり、ゆるめられない（一方向）</span><span class="en">A total cap at extraction, import and large point sources; all auctioned, falling every year, never loosened</span></td></tr>
+        <tr><td><i style="background:var(--t2)"></i><span class="ja">土台を作る人</span><span class="en">Building the foundations</span></td><td><span class="ja">競売収入の10%で、働く人と地域の公正な移行。PTE による保証で移行の投資を後押し</span><span class="en">10% of auction revenue for a just transition for workers and regions; PTE guarantees back transition investment</span></td></tr>
+        <tr><td><i style="background:var(--t3)"></i><span class="ja">選択肢を並べる人</span><span class="en">Setting the menu</span></td><td><span class="ja">炭素の値段が商品に乗り、低炭素な選択肢が得に。修理・共有・長持ちへ移る企業に「足るを知る」報酬（PTE から）</span><span class="en">The carbon price reaches products, so low-carbon options pay; sufficiency rewards from the PTE for firms moving to repair, sharing and durability</span></td></tr>
+        <tr><td><i style="background:var(--t4a)"></i><span class="ja">たくさん使う人</span><span class="en">Heavy users</span></td><td><span class="ja">特別な課税や消費の分類はしない。値段で使った分を払い、配当は全員と同じなので、差し引きで多く使う人ほど負担が増える</span><span class="en">No special tax, no sorting of purchases: paying for use through the price while getting the same dividend means heavier users pay more on net</span></td></tr>
+        <tr><td><i style="background:var(--t4b)"></i><span class="ja">普通に暮らす人</span><span class="en">Everyday households</span></td><td><span class="ja">収入の90%を市民に（60%は全員に同額、40%は使う量が少ない人に多め＋地域・医療の補正）。過半数受益ルールで、少なくとも7割の世帯が差し引きプラス</span><span class="en">90% of revenue to citizens (60% equal, 40% weighted to low use, with regional and medical adjustments); the majority-benefit rule keeps at least 70% of households ahead</span></td></tr>
+        <tr><td><i style="background:#5a4fa0"></i><span class="ja">過去の受益者</span><span class="en">Past beneficiaries</span></td><td><span class="ja">BEI：上位1%の資産と大企業の利益に、低い税率で薄く広く。一般の納税者には課さない。収入は PTE へ</span><span class="en">BEI: a low, broad levy on top-1% wealth and big-company profits, not on ordinary taxpayers; revenue goes to the PTE</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="cta"><a class="p" href="../" data-rw><span class="ja">ルールの具体案を見る（ルールを書き換える）↗</span><span class="en">See the concrete rules (Rewrite the Rules) ↗</span></a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span class="ja">よくある疑問</span><span class="en">Questions people ask</span></p>
+    <h2 style="font-size:28px"><span class="ja">それって、甘くない？</span><span class="en">Isn’t this going soft?</span></h2>
+    <details><summary><span class="ja">化石燃料の会社を「許す」ということ？</span><span class="en">Does this let fossil fuel companies off the hook?</span></summary>
+      <p><span class="ja">いいえ。3つのものさしのどれでも上位にあり、いちばん重い役割です。違いは、重さを「過去への罰」だけで終わらせず、<b>これからの投資と供給を変える義務</b>として課すこと。採掘・輸入の地点で総量に上限をかけ、ゆるめられないようにするのは、いちばん強い手のひとつです。過去の受益は、業界を問わず BEI で広く求めます。叩くだけでコストが転嫁されれば、排出は減らないまま怒りだけが残ります。</span><span class="en">No. It ranks at the top on all three yardsticks and carries the heaviest role. The difference is that the weight isn’t used up as punishment for the past; it becomes <b>a duty to change future investment and supply</b>. A cap at the point of extraction and import that can never loosen is one of the strongest tools there is, and past gains are addressed broadly, across all sectors, through BEI. If hitting them only gets passed on in prices, emissions stay and only the anger remains.</span></p></details>
+    <details><summary><span class="ja">「贅沢」と「必需」の線は、誰が決めるの？</span><span class="en">Who decides what counts as luxury and what is a necessity?</span></summary>
+      <p><span class="ja">誰も決めません。それがこの設計の要です。行政が消費を分類すると、個人の監視が必要になり、境界線の内側の自由とぶつかります。提案C では、上流の上限で値段がどの商品にも同じように乗り、集めたお金を全員に返すので、<b>使う量の差がそのまま差し引きの負担の差</b>になります。寒い地域や公共交通の少ない地域、医療や障害の必要などは、配当の補正で配慮します。</span><span class="en">No one — and that is the point of the design. Having officials sort consumption would require watching individuals and would clash with freedom inside the boundary. In Proposal C the upstream cap puts the same price on everything and the revenue goes back to everyone, so <b>differences in use become differences in net burden</b> on their own. Cold climates, areas with little public transport, and medical or disability needs are handled by adjusting the dividend.</span></p></details>
+    <details><summary><span class="ja">私はふつうの消費者。何もしなくていいの？</span><span class="en">I’m an ordinary consumer. So I don’t have to do anything?</span></summary>
+      <p><span class="ja">「負担から守られる」ことと「役割がない」ことは違います。豊かな国の多くの人は、多く使う面と少なく使う面の両方を持っています。使い方を変えれば、そのぶん差し引きで得をします。そして消費者には、<b>声を上げる力</b>と<b>需要で示す力</b>があります。ひとりで抱え込む必要はありませんが、周りの人とルールを変える側に回ることはできます（姉妹サイト「830億の理由」も参考に）。</span><span class="en">Being protected from the burden is not the same as having no role. Most people in rich countries are heavy users in some ways and light users in others — and changing how you live pays off on net. And consumers have <b>a voice</b> and <b>the signal of demand</b>. You don’t have to carry it alone — but you can join others in changing the rules (see also the sister site 83 Billion Reasons).</span></p></details>
+    <details><summary><span class="ja">中流の企業を支援するのは、ただの補助金では？</span><span class="en">Isn’t supporting heavy industry just a subsidy?</span></summary>
+      <p><span class="ja">提案C の PTE は、配るのではなく<b>保証</b>で後押しします。たとえば最初の損失だけを引き受ける保証や、為替のリスクの保証で、建設や経営のリスクは引き受けず、損失の予算にも上限を設けます。働く人と地域には、競売収入の10%を公正な移行に充てます。鉄やセメントは社会の骨格なので、急に止めれば全員が困ります。だから移行のリスクを社会で分け合います。</span><span class="en">In Proposal C the PTE backs the transition mainly with <b>guarantees</b> rather than handouts — first-loss guarantees and currency-risk cover, with no construction or management risk taken on and a capped loss budget. For workers and regions, 10% of auction revenue goes to a just transition. Steel and cement are the skeleton of society; stopping them suddenly hurts everyone. So the risk of switching is shared.</span></p></details>
+    <details><summary><span class="ja">役割の「重さ」は、どうやって決めたの？</span><span class="en">Where do the weights come from?</span></summary>
+      <p><span class="ja">高・中・低は、3つのものさしから読んだ<b>私たちの段階分け</b>で、測った値ではありません。そのため点数はつけていません。大事なのは<b>理由を見えるようにすること</b>です。「この層の決定権は本当に大きいか」「この地域に代わりの手段はあるか」と、根拠をもって議論できるようになります。</span><span class="en">High, medium and low are <b>our own reading</b> of the three yardsticks, not measurements — which is why there are no scores. What matters is <b>making the reasons visible</b>, so that people can argue on evidence: does this layer really have that much power? Does this region really have alternatives?</span></p></details>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section id="next" style="background:var(--bg2)">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span class="ja">この考え方がめざすもの</span><span class="en">What this framework is for</span></p>
+    <h2><span class="ja">誰かを追い詰めるためではなく、<br>みんなで引っ越すために。</span><span class="en">Not to corner anyone,<br>but to move house together.</span></h2>
+<div class="guide"><span class="gchar" data-mood="happy"></span><p class="bubble"><span class="ja">最後まで読んでくれて、ありがとう。<b>責める地図</b>じゃなくて、<b>一緒に動くための地図</b>。それがあれば、話し合いのテーブルにつけるよね。</span><span class="en">Thanks for reading to the end. Not <b>a map for blaming</b>, but <b>a map for moving together</b>. With one, we can all sit down at the same table.</span></p></div>
+    <div class="why4">
+      <div><b>🗺️ <span class="ja">全体像を共有する</span><span class="en">A shared picture</span></b><span class="ja">「どちらか一方が悪い」という単純化をやめ、供給と需要、必需と過剰のつながりを共通の地図にする。</span><span class="en">Drop the “one side is to blame” shortcut; make the links between supply and demand, necessity and excess, a common map.</span></div>
+      <div><b>⚖️ <span class="ja">納得できる分担</span><span class="en">A split people can accept</span></b><span class="ja">決定権・受益・代わりの手段という、説明できる軸で、負担と保護のルールを決める。</span><span class="en">Base the rules for burden and protection on axes that can be explained: power, benefit, alternatives.</span></div>
+      <div><b>🚀 <span class="ja">移行を速める</span><span class="en">A faster transition</span></b><span class="ja">暮らしの安心と公平さを守りながら、社会全体のしくみを無理なく次の形へ移す。</span><span class="en">Keep everyday security and fairness intact while moving the whole system to its next form without a crash.</span></div>
+      <div><b>📣 <span class="ja">話題にする</span><span class="en">Talk about it</span></b><span class="ja">「犯人探し」の議論になったら、「誰が何を受け持つか」に問いを変えてみてください。このページの共有も歓迎です。</span><span class="en">When a debate turns into blame, try changing the question to “who carries what?”. Sharing this page helps too.</span></div>
+    </div>
+    <div class="cta">
+      <a class="s" id="shareX" href="#" target="_blank" rel="noopener"><span class="ja">X で共有</span><span class="en">Share on X</span></a>
+      <button id="copyLink"><span class="ja">リンクをコピー</span><span class="en">Copy link</span></button>
+    </div>
+
+    <h3 style="margin-top:40px"><span class="ja">このあと読む</span><span class="en">Read next</span></h3>
+    <div class="reads">
+      <a href="../" data-rw><small><span class="ja">本体に戻る</span><span class="en">BACK TO THE MAIN PAGE</span></small><b><span class="ja">ルールを書き換える</span><span class="en">Rewrite the Rules</span></b><span class="d"><span class="ja">減らすほど得をするルールの提案を1ページで</span><span class="en">A proposal for rules where cutting pays, on one page</span></span></a>
+      <a class="st" data-p="pictures/" href="https://tamorist.github.io/steering/pictures/"><small><span class="ja">提案の本体 · 約6分</span><span class="en">THE FULL PROPOSAL · 6 MIN</span></small><b><span class="ja">絵で見る提案「限界の内側で、舵を取る」</span><span class="en">Steering Within Limits, in pictures</span></b><span class="d"><span class="ja">3段階の制御モデルを含む、提案の中心</span><span class="en">The core of the proposal, including the three-step control model</span></span></a>
+      <a href="https://tamorist.github.io/enough/" data-rw><small><span class="ja">データで見る不平等</span><span class="en">INEQUALITY IN DATA</span></small><b><span class="ja">足りる経済へ</span><span class="en">Enough for All</span></b><span class="d"><span class="ja">富の偏りと排出の偏りは、ほぼ同じ形</span><span class="en">Wealth and emissions inequality have the same shape</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST -->
+<section class="honest" id="honest">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span class="ja">数字の限界</span><span class="en">Limits of the numbers</span></p>
+    <h2 style="font-size:24px"><span class="ja">誇張しないこと</span><span class="en">What we don’t overstate</span></h2>
+    <ul class="ja">
+      <li><b>これは考え方の枠組みで、完成した制度案ではありません。</b>作者（森 達哉）の作業中のメモをもとにしています。各層の定義や重みは、地域や制度の文脈に合わせて具体化・調整することを前提にしています。</li>
+      <li><b>役割の「重さ」（高・中・低）は私たちの段階分けで、測定値ではありません。</b>3つのものさしをどう組み合わせるかには、価値判断が入ります。</li>
+      <li><b>「使う量の多い・少ない」は、ものの見方としての区別です。</b>提案C は消費を分類せず、個人を監視しません。差は、上限による値段と同額の配当によって、差し引きで生まれます。</li>
+      <li><b>提案C の数値（90%・60/40・7割・10%・BEI の税率と金額など）はすべて一例です。</b>本当の値は、専門家の検証と市民の熟議で決めていくものです。</li>
+      <li><b>5つの層は単純化です。</b>実際の経済は網の目で、ひとつの企業が複数の層にまたがることも、ひとりの人が多く使う面と少なく使う面の両方を持つこともあります。</li>
+      <li><b>「57の生産者で80%」は、売った燃料が燃やされた分を生産者に結びつけた数字です。</b>上流の集中を示すと同時に、需要側とのつながりも示しています。国営企業を含み、期間は2016〜2022年です。</li>
+      <li><b>所得グループ別の排出は推計です。</b>各国の統計をつなぎ合わせたモデルによるもので、とくに最上位には大きな不確かさがあります。</li>
+      <li><b>役割と提案の対応表は、私たちの整理です。</b>提案の正式な説明は、提案サイトをご覧ください。</li>
+    </ul>
+    <ul class="en">
+      <li><b>This is a framework for thinking, not a finished policy.</b> It is based on a working note by the author (Tatsuya Mori), and assumes that each layer’s definition and weight will be made concrete and adjusted to the region and the institutions in question.</li>
+      <li><b>The weights (high, medium, low) are our own reading, not measurements.</b> How the three yardsticks are combined involves value judgements.</li>
+      <li><b>“Heavy” and “light” use is a way of looking, not a rule.</b> Proposal C does not sort consumption or monitor individuals; the difference arises on net, from the cap’s price and the equal dividend.</li>
+      <li><b>All Proposal C figures (90%, 60/40, 70%, 10%, BEI rates and amounts) are illustrative.</b> Real values are meant to come from expert review and public deliberation.</li>
+      <li><b>The five layers are a simplification.</b> The real economy is a web: one company can span several layers, and one person can be a heavy user in some ways and a light user in others.</li>
+      <li><b>“57 producers, 80%” attributes the burning of the fuel they sold to the producers.</b> It shows concentration upstream — and, at the same time, the link to demand. It includes state-owned producers and covers 2016–2022.</li>
+      <li><b>Emissions by income group are estimates</b> from models combining national statistics, with large uncertainty at the very top.</li>
+      <li><b>The table linking roles to the proposal is our own mapping.</b> For the proposal’s own account, see the proposal site.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources" class="srcs" style="padding-top:56px">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span class="ja">出典</span><span class="en">Sources</span></p>
+    <ol>
+      <li><a class="st" data-p="proposals/c-full/" href="https://tamorist.github.io/steering/proposals/c-full/"><span class="ja">森 達哉「提案C：Planetary OS（全文）」第1版（作業中の草案）</span><span class="en">Mori, T. “Proposal C: Planetary OS (full text)”, 1st edition (working draft)</span></a> <span class="use"><span class="ja">§3.2 原則（境界の外側は厳格に、内側は自由に。個人を監視しない／一方向）、§4.1 BEI、§4.2 上流の上限、§4.3 市民配当・過半数受益ルール・公正な移行・「足るを知る」報酬、§5.2（一般の納税者には課さない）。数値はすべて一例</span><span class="en">§3.2 principles (strict outer limits, freedom within, no individual monitoring; one-way), §4.1 BEI, §4.2 upstream cap, §4.3 citizen dividend, majority-benefit rule, just transition, sufficiency rewards, §5.2 (not on ordinary taxpayers). All figures illustrative</span></span></li>
+      <li><span class="ja">森 達哉「相互依存システムにおける『責任の重みづけ』と制度設計の根拠 ――『犯人探し』から『構造的役割と移行コストの合理化』への転換」（作業メモ、2026年11月）</span><span class="en">Mori, T. “Weighting responsibility in an interdependent system, and the basis for institutional design: from blame to structural roles and rational transition costs” (working note, November 2026)</span> <span class="use"><span class="ja">このページの枠組み（犯人探しの限界、3つのものさし、5つの役割）。消費の扱いと制度の部分は提案C に合わせて書き直しました</span><span class="en">The framework on this page (limits of blame, three yardsticks, five roles); the treatment of consumption and the rules were rewritten to match Proposal C</span></span></li>
+      <li><a href="https://carbonmajors.org/">InfluenceMap (2024) The Carbon Majors Database: Launch Report</a> <span class="use"><span class="ja">2016〜2022年の化石燃料・セメント由来 CO₂ の80%が57の生産者（国営を含む）に結びつく</span><span class="en">80% of fossil fuel and cement CO₂ in 2016–2022 traced to 57 producers (including state-owned)</span></span></li>
+      <li><a href="https://doi.org/10.1038/s41893-022-00955-z">Chancel, L. (2022) Global carbon inequality over 1990–2019. <i>Nature Sustainability</i></a>; <a href="https://wid.world/document/world-inequality-report-2022/">World Inequality Report 2022</a> <span class="use"><span class="ja">排出：上位10% 48%・中間40% 40%・下位50% 12%。1人あたり 約29 / 6.1 / 1.4 t（2019年、消費ベース）</span><span class="en">Emissions: top 10% 48%, middle 40% 40%, bottom 50% 12%; per person ~29 / 6.1 / 1.4 t (2019, consumption-based)</span></span></li>
+      <li><a class="st" data-p="pictures/" href="https://tamorist.github.io/steering/pictures/"><span class="ja">森 達哉「限界の内側で、舵を取る」（提案サイト）</span><span class="en">Mori, T. <i>Steering Within Limits</i> (proposal site)</span></a> <span class="use"><span class="ja">3段階の制御モデル</span><span class="en">The three-step control model</span></span></li>
+      <li><span class="ja">フランスの燃料税引き上げと「黄色いベスト運動」（2018年11月〜、政府は12月に引き上げを撤回）</span><span class="en">France’s fuel-tax rise and the “yellow vests” movement (from November 2018; the government withdrew the rise in December)</span></li>
+      <li><span class="ja">アイルランド市民議会（2016〜2018年）、フランス気候市民会議（2019〜2020年、くじ引きで選ばれた150人）</span><span class="en">Ireland’s Citizens’ Assembly (2016–2018); France’s Citizens’ Convention for Climate (2019–2020, 150 citizens chosen by lot)</span> <span class="use"><span class="ja">線引きを決める場の例</span><span class="en">Examples of where such lines can be drawn</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CLIMATEWATCHMAN HUB -->
+<section class="hubband">
+  <div class="wrap narrow">
+    <a class="hubcard" href="https://tamorist.github.io/">
+      <span class="k">CLIMATEWATCHMAN</span>
+      <b class="h"><span class="ja"><span style="display:inline-block">気候危機を、理解する。</span><span style="display:inline-block">そして、止める。</span></span><span class="en">Understand the climate crisis. Then help stop it.</span></b>
+      <span class="d"><span class="ja">このページは、5つめのサイト「ルールを書き換える」の補足です。全体の地図と、おすすめの読む順番はトップページで。</span><span class="en">This page is a companion to the fifth site, Rewrite the Rules. See the whole map, and a suggested reading order, on the home page.</span></span>
+      <ol>
+        <li style="--c:#c75c1a"><small>1. <span class="ja">全体像をつかむ</span><span class="en">See the whole picture</span></small><span class="ja">臨界点の手前で</span><span class="en">Before the Tipping Point</span></li>
+        <li style="--c:#d23c2f"><small>2. <span class="ja">命の数で実感する</span><span class="en">Feel it in lives</span></small><span class="ja">静かな戦争</span><span class="en">The Slow War</span></li>
+        <li style="--c:#2f6b4f"><small>3. <span class="ja">食卓から変える</span><span class="en">Change it at the table</span></small><span class="ja">830億の理由</span><span class="en">83 Billion Reasons</span></li>
+        <li style="--c:#5a4fa0"><small>4. <span class="ja">社会の仕組みから変える</span><span class="en">Change the system</span></small><span class="ja">足りる経済へ</span><span class="en">Enough for All</span></li>
+        <li class="on" style="--c:#1f6f78"><small>5. <span class="ja">解決の設計図を見る</span><span class="en">See a blueprint for change</span></small><span class="ja">ルールを書き換える<span style="display:inline-block">（いまここ：補足）</span></span><span class="en">Rewrite the Rules (you are here: companion)</span></li>
+      </ol>
+      <span class="go"><span class="ja">トップページへ →</span><span class="en">Go to the home page →</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- SISTER SITES -->
+<section class="sister" style="padding-top:24px">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span class="ja">このページの本体</span><span class="en">The main page</span></p>
+    <a class="card2" href="../" data-rw style="--c:#1f6f78">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="t"><b><span class="ja">ルールを書き換える</span><span class="en">Rewrite the Rules</span></b>
+        <span class="d"><span class="ja">減らすと損をするルールを、減らすほど得をするルールへ。解決の提案を1ページで。</span><span class="en">From rules where cutting is a losing move to rules where it pays: a proposal on one page.</span></span></span>
+      <span class="go"><span class="ja">本体へ ←</span><span class="en">Back to the main page ←</span></span>
+    </a>
+    <p class="eyebrow" style="margin-top:28px"><span class="ja">姉妹サイト</span><span class="en">Sister sites</span></p>
+    <a class="card2" href="https://tamorist.github.io/tipping-point/" data-rw target="_blank" rel="noopener" style="--c:#c75c1a">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="t"><b><span class="ja">臨界点の手前で</span><span class="en">Before the Tipping Point</span></b>
+        <span class="d"><span class="ja">気候変動の全体像を1ページに。残された炭素予算、越えたら戻れない臨界点とその連鎖。</span><span class="en">The climate crisis on one page: the carbon budget left, tipping points and their cascades.</span></span></span>
+      <span class="go"><span class="ja">サイトへ ↗</span><span class="en">Visit ↗</span></span>
+    </a>
+    <a class="card2" href="https://tamorist.github.io/slow-war/" data-rw target="_blank" rel="noopener" style="--c:#d23c2f">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="t"><b><span class="ja">静かな戦争</span><span class="en">The Slow War</span></b>
+        <span class="d"><span class="ja">いまの CO₂ 排出が「確定」させる未来の犠牲者を、戦争と比べて見るサイト。あなたの1日の排出も計算できます。</span><span class="en">How today’s CO₂ emissions lock in future deaths, compared with history’s wars — and what your own day adds up to.</span></span></span>
+      <span class="go"><span class="ja">サイトへ ↗</span><span class="en">Visit ↗</span></span>
+    </a>
+    <a class="card2" href="https://tamorist.github.io/83-billion/" data-rw target="_blank" rel="noopener" style="--c:#2f6b4f">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="t"><b><span class="ja">830億の理由</span><span class="en">83 Billion Reasons</span></b>
+        <span class="d"><span class="ja">動物・地球・人の健康から、肉を減らす理由と無理のない始め方。</span><span class="en">Why to eat less meat — for animals, the planet and your health — and an easy way to start.</span></span></span>
+      <span class="go"><span class="ja">サイトへ ↗</span><span class="en">Visit ↗</span></span>
+    </a>
+    <a class="card2" href="https://tamorist.github.io/enough/" data-rw target="_blank" rel="noopener" style="--c:#5a4fa0">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="t"><b><span class="ja">足りる経済へ</span><span class="en">Enough for All</span></b>
+        <span class="d"><span class="ja">富の偏りと排出の偏りは、ほぼ同じ形。地球の限界のデータから、過剰消費の経済を抜け出す理由を。</span><span class="en">Wealth and emissions inequality have the same shape. The data on planetary limits, and why we must leave the overconsumption economy.</span></span></span>
+      <span class="go"><span class="ja">サイトへ ↗</span><span class="en">Visit ↗</span></span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 8px"><span class="ja">プライバシー：閲覧数の計測に <a href="https://www.goatcounter.com/">GoatCounter</a> を使っています。Cookie を使わず、個人を特定しません。</span><span class="en">Privacy: page views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and does not identify visitors.</span></p>
+    <span class="ja">犯人探しの、その先へ（<a href="../?lang=ja">ルールを書き換える</a>の補足）/ Tatsuya Mori（@ttmori）· コード <a href="https://github.com/tamorist/rewrite">MIT</a>、コンテンツ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 姉妹サイト：<a href="https://tamorist.github.io/tipping-point/?lang=ja">臨界点の手前で ↗</a>・<a href="https://tamorist.github.io/slow-war/?lang=ja">静かな戦争 ↗</a>・<a href="https://tamorist.github.io/83-billion/?lang=ja">830億の理由 ↗</a>・<a href="https://tamorist.github.io/enough/?lang=ja">足りる経済へ ↗</a> · すべてのサイト：<a href="https://tamorist.github.io/?lang=ja">ClimateWatchMan ↗</a></span>
+    <span class="en">Beyond Blame (a companion to <a href="../">Rewrite the Rules</a>) / Tatsuya Mori (@ttmori) · Code <a href="https://github.com/tamorist/rewrite">MIT</a>, content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Sister sites: <a href="https://tamorist.github.io/tipping-point/">Before the Tipping Point ↗</a> · <a href="https://tamorist.github.io/slow-war/">The Slow War ↗</a> · <a href="https://tamorist.github.io/83-billion/">83 Billion Reasons ↗</a> · <a href="https://tamorist.github.io/enough/">Enough for All ↗</a> · All sites: <a href="https://tamorist.github.io/">ClimateWatchMan ↗</a></span>
+  </div>
+</footer>
+
+<script>
+// 出典は最初の4件だけ見せ、残りは「続きを表示」で開く（姉妹サイトと同じ形）
+(function () {
+  const box = document.getElementById('sources'), ol = box && box.querySelector('ol');
+  if (!ol) return;
+  const rest = ol.children.length - 4;
+  if (rest <= 0) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'src-toggle';
+  const label = () => {
+    const c = box.classList.contains('src-collapsed');
+    btn.innerHTML = c ? `<span class="ja">続きを表示（あと${rest}件）</span><span class="en">Show ${rest} more</span>` : '<span class="ja">閉じる</span><span class="en">Show less</span>';
+    btn.setAttribute('aria-expanded', String(!c));
+  };
+  box.classList.add('src-collapsed'); label();
+  btn.onclick = () => { const c = box.classList.toggle('src-collapsed'); label(); if (c) btn.scrollIntoView({ block: 'nearest' }); };
+  ol.after(btn);
+})();
+/* GoatCounter（アクセス数の計測）
+   「ルールを書き換える」と同じサイトコード（'rewrite'）。ページ（/rewrite/roles/）ごとに数えられる。
+   公開サイト（github.io）でのみ計測し、ローカル表示は数えない。 */
+const GOATCOUNTER_CODE = 'rewrite';
+(function () {
+  if (!GOATCOUNTER_CODE || !/\.github\.io$/.test(location.hostname)) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  document.head.appendChild(s);
+})();
+
+const SITE_URL = 'https://tamorist.github.io/rewrite/roles/';
+const shareUrl = () => SITE_URL + (lang === 'ja' ? '?lang=ja' : '');
+const STEERING = 'https://tamorist.github.io/steering/';   // 提案の本体（日本語版は /steering/ja/ 以下）
+const $ = id => document.getElementById(id);
+let lang = 'en';
+try { const s = localStorage.getItem('rw-lang'); if (s === 'en' || s === 'ja') lang = s; } catch (e) {}
+const qLang = new URLSearchParams(location.search).get('lang');
+if (qLang === 'en' || qLang === 'ja') lang = qLang;
+const ja = () => lang === 'ja';
+
+/* ---- 5つの役割（作者のメモ「相互依存システムにおける責任の重みづけ」をもとに、提案C に合わせて整理）
+   lv：役割の重さ（1 守る側／2 中／3 高）。3つのものさしから読んだ段階で、測定値ではない
+   ax：3つのものさし [決定権, 受益の偏り, 代わりの手段] を 1〜3 で（代わりの手段は多いほど重い）
+   tgt：単一の標的に絞った場合に狙われる側／ret：そのときコストが跳ね返る側 */
+const NODES = [
+  { id: 't1', c: 'var(--t1)', lv: 3, ax: [3, 3, 3], tgt: true,
+    ja: { tier: '第1層・上流', role: '蛇口を握る人', title: '一次エネルギー・採掘・輸入', job: '次の蛇口を作る役', wl: '高',
+      ex: '石油・ガス・石炭の採掘と輸入、大きな排出源', tag: '標的',
+      ax: ['とても大きい：どのエネルギーを、どれだけ社会に流すか。資本とインフラ投資の向きを決める', '大きい：採掘と資源から得てきた利益', '多い：投資の向きを再エネや移行へ変える余力がある'],
+      pol: '化石燃料が経済に<b>入る地点（採掘・輸入）と大きな排出源</b>に総量の上限をかけ、排出枠はすべて競売にかける。上限は毎年下がり、<b>早めることはできても、ゆるめることはできない</b>（一方向）。オフセットは認めない。世界で数千の地点を押さえるだけで経済全体に届き、個人を見張る必要はない。',
+      bs: '上流にだけ罰や課税を集中させても、コストは価格に転嫁される。集めたお金を市民に返すしくみがなければ、値上がりは暮らしを直撃し、反発で後戻りしやすい。' },
+    en: { tier: 'Tier 1 · Upstream', role: 'Holding the tap', title: 'Primary energy: extraction and import', job: 'Build the next tap', wl: 'High',
+      ex: 'Extracting and importing oil, gas and coal; large point sources', tag: 'Target',
+      ax: ['Very high: decides which energy flows into society and how much; steers capital and infrastructure investment', 'High: profits from extraction and resources', 'Many: has the means to redirect investment to renewables and the transition'],
+      pol: 'A cap on the total, set <b>where fossil fuels enter the economy (extraction and import) and at large point sources</b>, with every allowance sold at auction. The cap falls every year and <b>can tighten faster but never loosen</b>. No offsets. Controlling a few thousand points worldwide reaches the whole economy without watching individuals.',
+      bs: 'Concentrate penalties or taxes upstream alone and the cost passes into prices. Without returning the revenue to citizens, higher prices hit households directly — and the backlash tends to undo the policy.' } },
+  { id: 't2', c: 'var(--t2)', lv: 2, ax: [2, 2, 1],
+    ja: { tier: '第2層・中流', role: '土台を作る人', title: '素材・基幹インフラ・物流', job: '作り方を変える役（みんなで支える）', wl: '中（社会で支える）',
+      ex: '鉄鋼・セメント・化学・輸送', tag: '議論の外',
+      ax: ['中〜大：鉄・化学・物流の作り方を決める', '中：社会に欠かせない土台としての位置', '少ない：新しい技術や設備への入れ替えに、大きなお金と時間がかかる'],
+      pol: '単独で抱え込ませない。競売収入の10%を<b>働く人と地域の「公正な移行」</b>に充て、移行のための投資には、長期の基金 PTE が<b>保証</b>（最初の損失を引き受ける保証など。補助金ではない）で後押しする。',
+      bs: '悪者扱いや急な締めつけだけでは、建設・製造・物流が止まり、コストが急に上がりやすい。そこで働く人と地域が取り残される。' },
+    en: { tier: 'Tier 2 · Midstream', role: 'Building the foundations', title: 'Materials, core infrastructure, logistics', job: 'Change how things are made — with everyone’s support', wl: 'Medium (shared by society)',
+      ex: 'Steel, cement, chemicals, transport', tag: 'Left out',
+      ax: ['Medium to high: decides how steel, chemicals and freight are produced', 'Medium: an indispensable foundation of society', 'Few: switching technology and equipment takes a lot of money and time'],
+      pol: 'Don’t leave it to carry this alone. 10% of auction revenue goes to <b>a just transition for workers and regions</b>, and transition investment is backed by <b>guarantees</b> from the long-term fund, the PTE (such as first-loss guarantees — not grants).',
+      bs: 'Villainising it or squeezing it suddenly tends to stall construction, manufacturing and freight, make costs spike, and leave workers and regions behind.' } },
+  { id: 't3', c: 'var(--t3)', lv: 2, ax: [2, 2, 2],
+    ja: { tier: '第3層・下流', role: '選択肢を並べる人', title: '最終製品・サービス', job: '『標準』を変える役', wl: '中',
+      ex: 'メーカー・小売・住宅・旅行・食品', tag: '議論の外',
+      ax: ['中：何を作り、どれを「最初からの標準」にして売るかを決める', '中', '中：調達先や製品の設計を変えられる'],
+      pol: '上流の上限による炭素の値段がサプライチェーンを通って商品に乗り、低炭素な選択肢が「得」になる。生産量やモノの使用量を減らす企業、<b>修理・共有・長持ちする製品</b>へ移る企業には、PTE から<b>「足るを知る」報酬</b>をお金で支払う（排出枠では払わないので、上限はゆるまない）。',
+      bs: '「選択肢を作る側」の役割を見落とすと、消費者は高炭素な商品を選び続けるしかなくなる。' },
+    en: { tier: 'Tier 3 · Downstream', role: 'Setting the menu', title: 'Final products and services', job: 'Change the default', wl: 'Medium',
+      ex: 'Manufacturers, retail, housing, travel, food', tag: 'Left out',
+      ax: ['Medium: decides what is made and which option is the default', 'Medium', 'Medium: can change suppliers and product design'],
+      pol: 'The carbon price from the upstream cap travels down the supply chain into products, so low-carbon options become the better deal. Firms that cut output or material throughput, or shift to <b>repair, sharing and durable products</b>, receive <b>sufficiency rewards</b> from the PTE — in money, never in allowances, so the cap never loosens.',
+      bs: 'Overlook the role of those who design the options, and consumers are left with no choice but high-carbon products.' } },
+  { id: 't4a', c: 'var(--t4a)', lv: 3, ax: [3, 3, 3], tgt: true,
+    ja: { tier: '第4層・消費者', role: 'たくさん使う人', title: '使う量の多い暮らし', job: '使った分に見合って払う役', wl: '高（差し引きで）',
+      ex: '頻繁な長距離フライト、大きな家、大型車を何台も', tag: '標的',
+      ax: ['大きい：暮らしに必要な分を超えて、自由に選べる', '大きい：平均を大きく超えるエネルギーとモノの使用', '多い：ほかの手段や、払う余力がある'],
+      pol: '特別な課税も、消費の分類もしない。上限による値段で<b>使った分だけ払い</b>、受け取る配当は全員と同じ。だから<b>差し引きで、多く使う人ほど負担が増える</b>。使い方を変えれば、そのぶん得をする。境界線の内側では、何を選ぶかは自由。',
+      bs: '「富裕層たたき」で終わると、誰にでも当てはまる透明なルールが作られないまま、対立だけが残る。' },
+    en: { tier: 'Tier 4 · Consumers', role: 'Heavy users', title: 'High-use lifestyles', job: 'Pay in line with what you use', wl: 'High (on net)',
+      ex: 'Frequent long-haul flights, large homes, several big cars', tag: 'Target',
+      ax: ['High: free to choose well beyond what life requires', 'High: energy and material use far above average', 'Many: has alternatives and the means to pay'],
+      pol: 'No special tax and no sorting of purchases. The cap’s price means <b>paying for what you use</b>, while the dividend is the same as everyone else’s — so <b>on net, the more you use, the more you pay</b>. Change how you live and you gain. Inside the boundary, choices stay free.',
+      bs: 'If it ends at “bash the rich”, no transparent rule that applies to everyone ever gets designed — only the conflict remains.' } },
+  { id: 't4b', c: 'var(--t4b)', lv: 1, ax: [1, 1, 1], ret: true,
+    ja: { tier: '第4層・消費者', role: '普通に暮らす人', title: '暮らしに必要な、使う量の少ない消費', job: 'お釣りを受け取る側', wl: '守られる側',
+      ex: '冷暖房、通勤・通学、食料、日用品', tag: '値上げが跳ね返る',
+      ax: ['小さい：いまのインフラや住む場所に縛られている（ロックイン）', '小さい：暮らしの維持', '少ない：寒い地域、車がないと暮らせない地域、家計に余裕のない世帯'],
+      pol: '競売収入の90%を市民に返す（60%は全員に同額、40%は使う量が少ない人に多め。寒い地域・公共交通の少ない地域・医療や障害の必要は補正）。平均より使わない多数派は、<b>払う額より多く受け取る</b>。境目にいる世帯には上乗せして、<b>少なくとも7割の世帯が差し引きプラス</b>になるようにする（過半数受益ルール）。',
+      bs: 'ここに「全員同罪」として一律の負担をかけ、還元もしなければ、暮らしを守るための反発で、改革全体が止まってしまう。' },
+    en: { tier: 'Tier 4 · Consumers', role: 'Everyday households', title: 'Everyday, lower-use living', job: 'Get the change back', wl: 'Protected',
+      ex: 'Heating and cooling, commuting, food, daily essentials', tag: 'Prices bounce back here',
+      ax: ['Low: locked in by today’s infrastructure and where people live', 'Low: keeping life going', 'Few: cold regions, places where you need a car, households with no slack'],
+      pol: '90% of auction revenue goes back to citizens (60% in equal shares, 40% weighted toward people who use less, adjusted for cold climates, little public transport, and medical or disability needs). The majority, who use less than average, <b>get back more than they pay</b>. Households near break-even get a top-up so that <b>at least 70% of households come out ahead</b> (the majority-benefit rule).',
+      bs: 'Treat everyone as “equally guilty”, charge a flat rate here with nothing returned, and the backlash to protect daily life brings the whole reform to a halt.' } },
+];
+const AXN = { ja: ['① 構造的な決定権', '② 受益の偏り', '③ 代わりの手段'], en: ['① Power to decide', '② Unequal benefit', '③ Alternatives'] };
+let sel = 't1', mode = 'role';
+const lvl = (n, c) => `<span class="pips lv" style="--c:${c}">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+const pips = (n, c) => `<span class="pips" style="--c:${c}">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+function nodeHTML(n) {
+  const t = n[lang];
+  return `<button class="node${n.tgt ? ' tgt' : ''}${n.ret ? ' ret' : ''}" data-node="${n.id}" aria-pressed="${n.id === sel}" style="--c:${n.c}">
+    <span class="tag">${t.tag}</span>
+    <span class="tr">${t.tier}</span><span class="rl">${t.role}</span><span class="tt">${t.title}</span>
+    <span class="job">${ja() ? '「' + t.job + '」' : t.job}</span>
+    <span class="wt">${ja() ? '重さ' : 'Weight'} ${lvl(n.lv, n.c)}<span>${t.wl}</span></span></button>`;
+}
+function renderChain() {
+  const N = id => NODES.find(n => n.id === id);
+  $('chain').innerHTML = nodeHTML(N('t1')) + '<span class="ar">→</span>' + nodeHTML(N('t2')) + '<span class="ar">→</span>' + nodeHTML(N('t3')) + '<span class="ar">→</span>'
+    + `<div class="ends">${nodeHTML(N('t4a'))}${nodeHTML(N('t4b'))}</div>`;
+  $('chainbox').classList.toggle('blame', mode === 'blame');
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  const n = N(sel), t = n[lang];
+  $('detail').style.setProperty('--c', n.c);
+  $('detail').innerHTML = `<div class="hd"><div><small>${t.tier}</small><h3>${t.role}${ja() ? '：' : ': '}${t.title}</h3><span class="ex">${ja() ? '例：' : 'e.g. '}${t.ex}</span></div>
+      <span class="wbadge">${ja() ? '役割の重さ：' : 'Weight: '}${t.wl}</span></div>
+    <div class="ax3">${t.ax.map((a, i) => `<div><span class="l">${AXN[lang][i]}${pips(n.ax[i], n.c)}</span>${a}</div>`).join('')}</div>
+    <div class="pol"><b>${ja() ? '提案C での扱い（一例）：' : 'In Proposal C (illustrative): '}</b>${t.pol}</div>
+    <div class="bs"><b>${ja() ? '単一の標的に絞ると見落とすこと：' : 'What a single target misses: '}</b>${t.bs}</div>`;
+  $('mx').innerHTML = `<thead><tr><th>${ja() ? '役割' : 'Role'}</th>${AXN[lang].map(a => `<th>${a}</th>`).join('')}<th>${ja() ? '重さ（私たちの読み）' : 'Weight (our reading)'}</th><th>${ja() ? '一言でいうと' : 'In a phrase'}</th></tr></thead><tbody>`
+    + NODES.map(n => `<tr><td><i style="background:${n.c}"></i>${n[lang].role}</td>${n.ax.map(v => `<td>${pips(v, n.c)}</td>`).join('')}<td>${lvl(n.lv, n.c)} ${n[lang].wl}</td><td>${n[lang].job}</td></tr>`).join('') + '</tbody>';
+}
+
+// 姉妹サイト・提案サイトへのリンク：日本語表示では ?lang=ja や /ja/ を付ける
+function setLinks() {
+  document.querySelectorAll('a.st').forEach(a => { a.href = STEERING + (ja() ? 'ja/' : '') + (a.dataset.p || ''); });
+  document.querySelectorAll('a[data-rw]').forEach(a => { a.href = a.href.split('?')[0] + (ja() ? '?lang=ja' : ''); });
+}
+
+// ---- language
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.classList.remove('ja', 'en'); document.documentElement.classList.add(l);
+  try { localStorage.setItem('rw-lang', l); } catch (e) {}
+  if (window.cwmGuideApply) window.cwmGuideApply();
+  document.querySelectorAll('.lang button[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.title = l === 'ja' ? '犯人探しの、その先へ — 「ルールを書き換える」補足' : 'Beyond Blame — a companion to Rewrite the Rules';
+  renderChain(); setLinks(); setShare(); heroNums();
+}
+// 日本語では、冒頭の数字を「数字で見る」の後ろにしまう（姉妹サイトと同じ。解説なしを選んだ人には最初から見せる）
+let numsOpen = false;
+function heroNums() {
+  const hide = ja() && !numsOpen && !document.documentElement.classList.contains('noguide');
+  $('cwrap').hidden = hide; $('cshow').hidden = !hide;
+}
+function guideSVG(mood) {
+  const brow = mood === 'worry' ? '<path d="M37 44l8-3M71 41l8 3" stroke="#2b2f2c" stroke-width="2.6" stroke-linecap="round"/>' : '';
+  const mouth = mood === 'happy'
+    ? '<path d="M49 61q9 11 18 0z" fill="#7a3b33"/><path d="M53 66q5 3 10 0" fill="#e88b84"/>'
+    : mood === 'worry'
+      ? '<path d="M51 65q4-3 7 0t7 0" stroke="#2b2f2c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+      : '<path d="M51 61q7 6 14 0" stroke="#2b2f2c" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 116 116" aria-hidden="true">
+    <ellipse cx="58" cy="108" rx="30" ry="4" fill="#000" opacity=".08"/>
+    <path d="M58 14c2-8 9-12 16-11-1 8-8 13-16 11z" fill="#4f9a6a"/><path d="M58 16c-1-6-6-9-11-8 1 6 6 9 11 8z" fill="#6fb784"/>
+    <circle cx="58" cy="58" r="42" fill="#6db3df"/>
+    <path d="M24 44c6-10 18-15 26-10 6 4 2 12-6 13-7 1-8 8-14 9-5 1-8-6-6-12z" fill="#7cc48f"/>
+    <path d="M70 22c10 2 20 9 24 18-6 2-12-2-17 2-5 3-10 1-11-5-1-6-2-11 4-15z" fill="#7cc48f"/>
+    <path d="M74 80c6-4 14-3 18 1-3 7-10 13-18 14-5-3-6-11 0-15z" fill="#7cc48f"/><path d="M32 82c4 0 7 4 6 8-4-1-8-4-6-8z" fill="#7cc48f"/>
+    <circle cx="58" cy="58" r="42" fill="none" stroke="#3d7fae" stroke-width="2.5"/>
+    <path d="M30 34q8-12 22-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+    ${brow}
+    <ellipse cx="44" cy="52" rx="4.6" ry="5.8" fill="#2b2f2c"/><ellipse cx="72" cy="52" rx="4.6" ry="5.8" fill="#2b2f2c"/>
+    <circle cx="45.6" cy="49.8" r="1.7" fill="#fff"/><circle cx="73.6" cy="49.8" r="1.7" fill="#fff"/>
+    <ellipse cx="35" cy="63" rx="6" ry="3.6" fill="#f29b9b" opacity=".75"/><ellipse cx="81" cy="63" rx="6" ry="3.6" fill="#f29b9b" opacity=".75"/>
+    ${mouth}</svg>`;
+}
+document.querySelectorAll('.gchar').forEach(g => (g.innerHTML = guideSVG(g.dataset.mood)));
+function setShare() {
+  const text = ja() ? '「あいつらが悪い」では気候危機は止まらない。油田から台所までのつながりを地図にして、移行の負担を役割で公平に分ける考え方。' : 'Blaming “them” won’t stop the climate crisis. Map the chain from the oil well to the kitchen, and share the load of the transition fairly, by role.';
+  $('shareX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(shareUrl());
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.lang) setLang(b.dataset.lang);
+  else if (b.dataset.node) { sel = b.dataset.node; renderChain(); }
+  else if (b.dataset.mode) { mode = b.dataset.mode; if (mode === 'blame' && !NODES.find(n => n.id === sel).tgt) sel = 't1'; renderChain(); }
+  else if (b.id === 'cshow') { numsOpen = true; heroNums(); }
+  else if (b.dataset.guideSet) setTimeout(heroNums, 0);
+  else if (b.id === 'copyLink') {
+    navigator.clipboard?.writeText(shareUrl()).then(() => {
+      const s = b.innerHTML; b.textContent = ja() ? 'コピーしました' : 'Copied'; setTimeout(() => (b.innerHTML = s), 1600);
+    });
+  }
+});
+
+setLang(lang);
+// ---- ちきゅうさんの解説 あり／なし（姉妹サイト共通の設定。同じドメインなので localStorage を共有。?guide=on|off でも指定できる）
+(function () {
+  const KEY = 'cwm-guide';
+  let g = null;
+  try { const q = new URLSearchParams(location.search).get('guide'); if (q === 'on' || q === 'off') { g = q; localStorage.setItem(KEY, q); } else g = localStorage.getItem(KEY); } catch (e) {}
+  const L = () => { const h = document.documentElement; return h.classList.contains('en') ? 'en' : h.classList.contains('ja') ? 'ja' : (h.lang === 'ja' ? 'ja' : 'en'); };
+  const apply = () => {
+    const chosen = g === 'on' || g === 'off', eff = chosen ? g : (L() === 'ja' ? 'on' : 'off');
+    document.documentElement.classList.toggle('noguide', eff === 'off');
+    const box = document.getElementById('guidePick'); if (!box) return;
+    box.classList.toggle('first', !chosen && L() === 'ja');
+    box.querySelectorAll('[data-guide-set]').forEach(b => b.setAttribute('aria-pressed', (chosen || L() === 'en') && b.dataset.guideSet === eff));
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-guide-set]'); if (!b) return;
+    g = b.dataset.guideSet; try { localStorage.setItem(KEY, g); } catch (e) {}
+    apply();
+  });
+  window.cwmGuideApply = apply;
+  apply();
+  heroNums();
+})();
+</script>
+</body>
+</html>

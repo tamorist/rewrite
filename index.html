@@ -224,6 +224,13 @@
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
+  .compan { display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); background: #e8eef5; border: 1px solid #c3d3e5; border-left: 5px solid #2f5d8a; border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 22px 0; max-width: 700px; }
+  .compan:hover { border-color: #2f5d8a; }
+  .compan small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: #2f5d8a; }
+  .compan b { display: block; font-size: 16px; line-height: 1.45; }
+  .compan span.d { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .compan .go { margin-left: auto; font-weight: 800; font-size: 13px; color: #2f5d8a; white-space: nowrap; }
+
   /* 4 club */
   .club { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 220px; margin: 18px 0 6px; padding: 0 4px; border-bottom: 2px solid var(--ink); }
   .club > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
@@ -535,6 +542,7 @@
     </div>
 
     <h3 style="margin-top:44px"><span class="ja">モジュールどうしが、たがいを強め合う</span><span class="en">How the modules reinforce each other</span></h3>
+    <a class="compan" href="roles/" data-rl><span><small><span class="ja">補足ページ</span><span class="en">COMPANION PAGE</span></small><b><span class="ja">犯人探しの、その先へ：負担の分け方の考え方</span><span class="en">Beyond Blame: how the load is shared, and why</span></b><span class="d"><span class="ja">なぜ化石燃料企業や富裕層だけに払わせないのか。なぜ消費を「贅沢」と「必需」に分類しないのか。上流から台所までの役割と、過去の受益者（BEI）を地図で。</span><span class="en">Why not make only fossil companies or the rich pay? Why not sort consumption into luxury and necessity? A map of roles from upstream to the kitchen, and of past beneficiaries (BEI).</span></span></span><span class="go"><span class="ja">読む →</span><span class="en">Read →</span></span></a>
     <div class="guide"><span class="gchar" data-mood="smile"></span><p class="bubble"><span class="ja">上限を守るほど、みんなに返ってくるお金が続く。だから、<b>上限を守りたい人がふえる</b>しくみなんだ。</span><span class="en">Keeping the cap keeps the dividend coming, so <b>more people want to keep the cap</b>.</span></p></div>
     <p class="narrow" style="font-size:15px"><span class="ja">これまでの設計では、上限はコストとして感じられ、世論が上限を押し下げてきました。Planetary OS では配当が上限から生まれるので、<b>世論に上限を守る理由</b>が生まれます。さらに、自分で自分を強める循環もあります。</span><span class="en">Under the old design, caps felt like a cost and public opinion pushed them down. Here the dividend comes from the cap, so <b>public opinion has a reason to defend it</b>. And there is a self-reinforcing loop:</span></p>
     <div class="loop">
@@ -676,6 +684,7 @@
     <details><summary><span class="ja">なぜ国連を通じて進めないの？</span><span class="en">Why not work through the UN?</span></summary><p><span class="ja">国連と対立するのではなく、一緒に進めます。ただ、ほぼ全会一致が必要な手続きだけを道にはできません。クラブなら今すぐ始められ、独立した市民の機関なら、国家がまだ検討していない選択肢をつくれます。</span><span class="en">The package works <i>with</i> the UN. But a process that needs near-unanimity can’t be the only path. A club can start now, and an independent citizens’ body can develop options states haven’t yet put on the table.</span></p></details>
     <details><summary><span class="ja">世界政府をつくるの？</span><span class="en">Is this a world government?</span></summary><p><span class="ja">いいえ。国家は今のままです。Youth GCC は提案し公の答えを求めますが、命令はできません。Planetary OS は、国が自分で選んで入るクラブを通じて広がります。</span><span class="en">No. States remain as they are. The Youth GCC proposes and asks for public answers; it cannot give orders. Planetary OS spreads through a club countries choose to join.</span></p></details>
     <details><summary><span class="ja">成長を否定する？「少なく暮らせ」ということ？</span><span class="en">Is it anti-growth, or a call to live with less?</span></summary><p><span class="ja">成長を禁じることも、暮らし方を決めつけることもしません。厳しく守るのは外側の物理的な限界、つまり化石燃料の炭素の総量だけで、その内側は自由です。変わるのは報われ方です。生産性の向上を労働時間の短縮として返すといった、より深い問いは、パッケージの次の層で扱います。</span><span class="en">It neither bans growth nor prescribes lifestyles. It enforces only the outer physical limit — the total amount of fossil carbon — and leaves freedom within it. What changes is the reward. Deeper questions, like returning productivity gains as shorter working hours, are taken up in later layers.</span></p></details>
+    <details><summary><span class="ja">化石燃料企業や富裕層に払わせれば、それで済むのでは？</span><span class="en">Why not just make the fossil fuel companies, or the rich, pay?</span></summary><p><span class="ja">一つの標的に負担を集めても、コストは値上げとして暮らしに跳ね返り、需要が変わらなければ排出の構造は残ります。Planetary OS は、上流には一方向の上限を、使う量には値段と同額の配当による差し引きを、過去の受益には業界を問わず薄く広い BEI を組み合わせます。詳しくは<a href="roles/" data-rl>補足ページ「犯人探しの、その先へ」</a>で。</span><span class="en">Concentrate the burden on one target and the cost bounces back into everyday prices; if demand doesn’t change, the structure of emissions stays. Planetary OS combines a one-way cap upstream, a net difference by use through price and an equal dividend, and a thin, broad BEI on past gains across all sectors. More in the companion page, <a href="roles/" data-rl>Beyond Blame</a>.</span></p></details>
     <details><summary><span class="ja">個人が監視されるの？</span><span class="en">Will individuals be monitored?</span></summary><p><span class="ja">いいえ。厳しい上限がかかるのは経済に入ってくる化石燃料（上流）で、個人の行動ではありません。パッケージの原則として、個人の監視はしません。</span><span class="en">No. The strict limit applies upstream, to fossil fuels entering the economy — not to individual behaviour. The package’s principles exclude individual surveillance.</span></p></details>
     <details><summary><span class="ja">数値は誰が決めたの？</span><span class="en">Who decided the numbers?</span></summary><p><span class="ja">まだ誰も決めていません。数値はすべて一例です。批判され、試され、書き直されるように、作業のための草案として公開しています。</span><span class="en">No one, yet. Every figure is illustrative. The design is published as a working draft so it can be criticised, tested and rewritten.</span></p></details>
     <p class="small" style="margin-top:16px"><a class="st" data-p="proposals/c-faq/" href="https://tamorist.github.io/steering/proposals/c-faq/"><span class="ja">ほかの疑問と答え：Planetary OS のよくある質問 ↗</span><span class="en">More objections and answers: the Planetary OS FAQ ↗</span></a></p>
@@ -791,7 +800,7 @@
         <li style="--c:#d23c2f"><small>2. <span class="ja">命の数で実感する</span><span class="en">Feel it in lives</span></small><span class="ja">静かな戦争</span><span class="en">The Slow War</span></li>
         <li style="--c:#2f6b4f"><small>3. <span class="ja">食卓から変える</span><span class="en">Change it at the table</span></small><span class="ja">830億の理由</span><span class="en">83 Billion Reasons</span></li>
         <li style="--c:#5a4fa0"><small>4. <span class="ja">社会の仕組みから変える</span><span class="en">Change the system</span></small><span class="ja">足りる経済へ</span><span class="en">Enough for All</span></li>
-        <li class="on" style="--c:#1f6f78"><small>5. <span class="ja">解決の設計図を見る</span><span class="en">See a blueprint for change</span></small><span class="ja">ルールを書き換える<span style="display:inline-block">（いまここ）</span></span><span class="en">Rewrite the Rules (you are here)</span></li>
+        <li class="on" style="--c:#1f6f78"><small>5. <span class="ja">解決の設計図を見る</span><span class="en">See a blueprint for change</span></small><span class="ja">ルールを書き換える<span style="display:inline-block">（いまここ）</span><span style="display:block;font-weight:400;font-size:11px">＋補足「犯人探しの、その先へ」</span></span><span class="en">Rewrite the Rules (you are here)<span style="display:block;font-weight:400;font-size:11px">+ companion: Beyond Blame</span></span></li>
       </ol>
       <span class="go"><span class="ja">トップページへ →</span><span class="en">Go to the home page →</span></span>
     </a>
@@ -926,6 +935,7 @@ function renderDiv() {
 // 提案の本体へのリンク：日本語表示では /steering/ja/ 以下へ
 function setSteeringLinks() {
   document.querySelectorAll('a.st').forEach(a => { a.href = STEERING + (ja() ? 'ja/' : '') + (a.dataset.p || ''); });
+  document.querySelectorAll('a[data-rl]').forEach(a => { a.href = 'roles/' + (ja() ? '?lang=ja' : ''); });
 }
 
 // ---- language
